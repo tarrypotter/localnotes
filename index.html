@@ -55,10 +55,10 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
 .apptitle h1{margin:0;font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .apptitle p{margin:2px 0 0;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .appacts{display:flex;align-items:center;gap:2px;flex:none}
-.backbtn{display:flex;align-items:center;justify-content:center;min-width:30px;height:36px;padding:0 2px;margin-left:-6px;
+.backbtn{display:flex;align-items:center;justify-content:center;min-width:40px;height:40px;padding:0 2px;margin-left:-6px;
   color:var(--accent);font-size:15px;font-weight:500;border-radius:9px}
 .backbtn .ic{width:25px;height:25px}
-.icbtn{width:38px;height:38px;display:grid;place-items:center;border-radius:10px;color:var(--ink)}
+.icbtn{width:40px;height:40px;display:grid;place-items:center;border-radius:10px;color:var(--ink)}
 .icbtn:active{background:var(--press)}
 .icbtn.on{color:var(--amber)}
 .textbtn{font-size:14px;font-weight:600;color:var(--accent);padding:8px 10px;border-radius:9px}
@@ -240,7 +240,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
 .sheet.open{transform:none}
 .sheet-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px 6px}
 .sheet-head h2{margin:0;font-size:17px;font-weight:700;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sheet-close{flex:none;width:30px;height:30px;border-radius:50%;background:var(--fill);color:var(--muted);font-size:13px;
+.sheet-close{flex:none;width:32px;height:32px;border-radius:50%;background:var(--fill);color:var(--muted);font-size:13px;
   display:grid;place-items:center}
 .sheet-body{overflow-y:auto;padding:6px 18px calc(20px + env(safe-area-inset-bottom))}
 .picklist{display:flex;flex-direction:column;margin:0 -6px}
@@ -1673,7 +1673,7 @@ function showReleases() {
     '<li>목록을 제목·내용·날짜가 한눈에 들어오는 메모장 형태로 정리</li>' +
     '<li>＋ 한 번으로 폴더 선택 없이 바로 새 노트 작성</li>' +
     '<li>편집 화면에서 상단 고정·즐겨찾기 바로 지정, 홈에 고정 노트 표시</li>' +
-    '<li>체크리스트·굵게·제목·목록·인용 서식과 보기 모드(체크박스 탭으로 완료)</li>' +
+    '<li>체크리스트·굵게·제목·목록·인용 서식과 보기 모드(할 일 노트는 보기로 열리고, 체크박스를 눌러 완료)</li>' +
     '<li>#태그로 자동 분류, 태그 모아보기</li>' +
     '<li>정렬(최근 수정·만든 날짜·제목·오래된 순), 길게 눌러 빠른 작업</li>' +
     '<li>본문 글자 크기, 자동 저장 상태·글자 수·수정 시각 표시</li>' +
@@ -1693,7 +1693,7 @@ function showHelp() {
   openSheet('도움말', '<div class="doc">' +
     '<h3>① 새 노트</h3><p>오른쪽 아래 <b>＋</b>를 누르면 폴더를 고르지 않고 바로 새 노트가 열립니다. 제목을 적고 아래에 내용을 쓰면 자동 저장됩니다. 앞으로 나가면 빈 노트는 남지 않아요.</p>' +
     '<h3>② 폴더</h3><p>홈에서 <b>폴더 > ＋ 새 폴더</b>로 만들고, 폴더를 열면 상단 오른쪽 <b>···</b>에서 이름·색상·위치를 바꾸거나 하위 폴더를 만들 수 있어요. 길게 눌러도 같은 메뉴가 열립니다.</p>' +
-    '<h3>③ 체크리스트와 서식</h3><p>편집 화면 아래 <b>Aa</b>에서 제목·굵게·목록 같은 서식을 넣고, <b>체크</b>로 할 일 줄을 만듭니다. <b>보기</b>로 바꾸면 체크박스가 보이고, 누르면 완료 처리됩니다. 서식은 <b>- [ ]</b>, <b>**</b>, <b>#</b> 같은 마크다운으로 저장돼 다른 앱에서도 읽힙니다.</p>' +
+    '<h3>③ 체크리스트와 서식</h3><p>편집 화면 아래 <b>Aa</b>에서 제목·굵게·목록 같은 서식을 넣고, <b>체크</b>로 할 일 줄을 만듭니다. 할 일이 있는 노트는 열 때 <b>보기</b>로 시작하고, 체크박스를 누르면 바로 완료됩니다. 고치려면 아래 <b>편집</b>을 누르세요. 서식은 <b>- [ ]</b>, <b>**</b>, <b>#</b> 같은 마크다운으로 저장돼 다른 앱에서도 읽힙니다.</p>' +
     '<h3>④ 검색과 태그</h3><p>본문에 <b>#태그</b>를 쓰면 자동으로 태그가 됩니다. 홈 아래 태그를 누르면 그 태그의 노트만 모아 볼 수 있고, 검색창에 <b>#태그</b>를 쳐도 됩니다.</p>' +
     '<h3>⑤ 정리</h3><p>노트를 <b>길게 누르면</b> 고정·즐겨찾기·이동·복제·휴지통 메뉴가 열립니다. 상단 <b>···</b>에서 여러 개 선택, 정렬을 할 수 있어요. 고정한 노트는 목록 위와 홈에 먼저 나옵니다.</p>' +
     '<h3>⑥ 백업과 복원</h3><p><b>설정 > JSON 백업</b>으로 파일을 내려받고, 다른 기기에서는 <b>백업 복원</b>을 씁니다. 복원하면 지금 노트를 대체하니 먼저 백업하세요.</p>' +

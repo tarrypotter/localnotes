@@ -1,5 +1,5 @@
 /* 모아노트 서비스 워커 · 앱 셸 프리캐시 + 오프라인 실행 */
-const CACHE = 'moanote-v1.7.0';
+const CACHE = 'moanote-v1.8.0';
 const PRECACHE = [
   './',
   './index.html',

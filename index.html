@@ -1,98 +1,1829 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#f6f7fb" id="themeColor"><meta name="apple-mobile-web-app-title" content="모아노트"><meta name="application-name" content="모아노트"><meta name="mobile-web-app-capable" content="yes"><meta name="description" content="기기에 저장되는 개인 로컬 노트 · 폴더, 즐겨찾기, 검색, 백업"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><title>모아노트 · Local Notes</title><style>
-:root{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color-scheme:light;--bg:#f6f7fb;--panel:#fff;--ink:#182238;--muted:#768096;--line:#e8ebf2;--accent:#5865df;--soft:#eef0ff;--warn:#bd4554;--shadow:0 8px 30px rgba(21,32,68,.05)}*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);overscroll-behavior:none}button,input,textarea,select{font:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}button:disabled{opacity:.4;cursor:not-allowed}body.dark{color-scheme:dark;--bg:#101522;--panel:#1b2333;--ink:#eef1f9;--muted:#a5afc4;--line:#333d51;--accent:#9ba5ff;--soft:#2a3355;--shadow:none}#app{max-width:800px;margin:auto;min-height:100dvh}.top{position:sticky;top:0;z-index:10;background:var(--bg);padding:calc(14px + env(safe-area-inset-top)) 18px 12px;border-bottom:1px solid var(--line)}.bar{display:flex;align-items:center;justify-content:space-between;gap:10px}.brand{font-size:23px;font-weight:850;letter-spacing:-1px}.sub{font-size:12px;color:var(--muted);margin-top:4px}.pill{background:var(--soft);color:var(--accent);border:0;border-radius:30px;padding:10px 13px;font-weight:700}.iconbtn{border:1px solid var(--line);background:var(--panel);color:var(--ink);width:40px;height:40px;border-radius:13px}.content{padding:18px 16px calc(95px + env(safe-area-inset-bottom));min-height:75vh}.search{width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:15px;background:var(--panel);outline:0;color:var(--ink);font-size:16px}.sectiontitle{font-size:13px;color:var(--muted);font-weight:750;margin:20px 2px 12px}.chips{display:flex;gap:8px;overflow-x:auto;padding:5px 0 9px;scrollbar-width:none}.chip{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:99px;white-space:nowrap;padding:9px 13px;font-size:13px}.chip.active{border-color:var(--accent);background:var(--soft);color:var(--accent);font-weight:750}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.note{min-height:160px;border:1px solid var(--line);background:var(--panel);border-radius:20px;padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:9px;text-align:left;color:var(--ink);overflow:hidden}.note.selected{border:2px solid var(--accent);background:var(--soft)}.folderDot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:middle}.note .nTitle{font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.note .preview{color:var(--muted);font-size:13px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}.bulkbar{position:sticky;top:84px;z-index:8;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px;margin:10px 0;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.bulkbar .action{padding:8px;font-size:12px}.note .meta{margin-top:auto;color:var(--muted);font-size:11px;display:flex;align-items:center;justify-content:space-between;gap:4px}.empty{text-align:center;padding:55px 16px;color:var(--muted);line-height:1.8}.empty strong{display:block;font-size:20px;color:var(--ink)}.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);max-width:800px;width:100%;background:var(--panel);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding:9px 10px calc(8px + env(safe-area-inset-bottom));z-index:15}.nav button{border:0;background:none;color:var(--muted);padding:7px 0;font-size:12px;display:flex;align-items:center;flex-direction:column;gap:5px}.nav button.active{color:var(--accent);font-weight:800}.nav .symbol{font-size:21px}.fab{position:fixed;bottom:calc(85px + env(safe-area-inset-bottom));right:max(20px,calc((100vw - 800px)/2 + 22px));height:54px;width:54px;background:var(--accent);border:0;border-radius:18px;color:#fff;font-size:27px;box-shadow:0 6px 18px #5865df4a;z-index:9}.panel{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:17px;margin-bottom:12px}.row{display:flex;align-items:center;gap:12px;justify-content:space-between}.action{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:11px 14px;border-radius:12px;font-weight:700}.primary{background:var(--accent);color:#fff;border-color:var(--accent)}.danger{color:var(--warn)}.hint{font-size:12px;color:var(--muted);line-height:1.65}.folderitem{width:100%;text-align:left;margin-bottom:9px}.editor{display:none;position:fixed;inset:0;background:var(--bg);z-index:30;overflow-y:auto;padding-bottom:env(safe-area-inset-bottom)}.editor.open{display:block}.editorhead{position:sticky;top:0;background:var(--bg);z-index:3;border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 14px 10px}.editinside{max-width:760px;margin:auto;padding:22px 18px 140px}.titleinput{width:100%;font-size:26px;font-weight:820;letter-spacing:-.8px;background:none;border:0;outline:0;color:var(--ink);margin-bottom:15px}.bodyinput{width:100%;min-height:52vh;resize:none;background:none;border:0;outline:0;color:var(--ink);font-size:16px;line-height:1.8}.foottools{position:fixed;bottom:0;left:0;right:0;z-index:3;background:var(--panel);border-top:1px solid var(--line);padding:10px max(15px,calc((100vw - 750px)/2));padding-bottom:calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:space-between}.foottools button{flex:1}.field{width:100%;border:1px solid var(--line);padding:12px;border-radius:12px;background:var(--panel);color:var(--ink);font-size:16px}.modal{position:fixed;inset:0;background:#0e142080;z-index:60;display:none;align-items:flex-end;justify-content:center}.modal.show{display:flex}.sheet{background:var(--panel);border-radius:25px 25px 0 0;padding:20px;width:100%;max-width:700px;max-height:85dvh;overflow:auto;padding-bottom:calc(22px + env(safe-area-inset-bottom))}.sheet h3{margin:0 0 16px}.sheet button{margin:3px}.choicebtn{display:flex;align-items:center;gap:14px;width:100%;padding:16px;margin:8px 0!important;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:17px;color:var(--ink)}.choiceicon{width:45px;height:45px;display:grid;place-items:center;border-radius:14px;background:var(--soft);color:var(--accent);font-size:25px;flex-shrink:0}.choicebtn strong{display:block;font-size:15px}.choicebtn small{color:var(--muted);display:block;margin-top:5px}.release{padding:15px 0;border-bottom:1px solid var(--line)}.release h4{margin:0 0 8px}.release ul{margin:8px 0 0;padding-left:20px;color:var(--muted);font-size:13px;line-height:1.9}.settingline{padding:15px 0;border-bottom:1px solid var(--line)}.toast{position:fixed;bottom:calc(100px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#252d43;color:#fff;border-radius:99px;padding:11px 18px;font-size:13px;z-index:99;display:none;white-space:nowrap;max-width:90vw}.toast.show{display:block}@media(min-width:650px){.cards{grid-template-columns:repeat(3,1fr)}}@media(max-width:370px){.foottools .action{font-size:12px;padding:10px 6px}}@media(prefers-reduced-motion:no-preference){.note,.action,.chip{transition:background .15s,border-color .15s}}
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f4f4f2" id="themeColor">
+<meta name="apple-mobile-web-app-title" content="모아노트">
+<meta name="application-name" content="모아노트">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="기기에 저장되는 개인 노트 · 폴더, 태그, 체크리스트, 검색, 백업">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<title>모아노트</title>
+<style>
+/* ---------- 기본 ---------- */
+:root{
+  --font:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",system-ui,sans-serif;
+  --bg:#f4f4f2;--surface:#ffffff;--fill:#ececea;--ink:#17181a;--ink2:#3f4147;--muted:#7c7e85;--faint:#a2a3a9;
+  --line:#e4e2dd;--line2:#eceae5;--accent:#4a54c4;--accent-ink:#ffffff;--soft:#eeeffb;--amber:#c58a24;--danger:#c8433f;
+  --press:rgba(0,0,0,.045);--mark:#ffe6a3;--fs:1;--screen:var(--bg);
+  color-scheme:light;
+}
+body.dark{
+  --bg:#0f1012;--surface:#18191c;--fill:#24262b;--ink:#f0f0f1;--ink2:#c9cacd;--muted:#989aa1;--faint:#71737a;
+  --line:#2b2d32;--line2:#24262a;--accent:#9aa3ff;--accent-ink:#11131f;--soft:#232741;--amber:#e0ad53;--danger:#ff6b66;
+  --press:rgba(255,255,255,.055);--mark:rgba(224,173,83,.28);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden}
+body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--font);
+  -webkit-font-smoothing:antialiased;overscroll-behavior:none}
+button,input,textarea{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  -webkit-touch-callout:none;user-select:none}
+input,textarea{outline:0}
+svg.ic{width:22px;height:22px;flex:none;display:block}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
+[hidden]{display:none!important}
+::selection{background:var(--soft)}
 
-/* v1.5.1: compact, touch-friendly folder management */
-.folder-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:4px 2px}.folder-heading strong{font-size:19px}.folder-heading .hint{margin:4px 0 0}.compact{white-space:nowrap;flex-shrink:0;padding:11px 13px}.folder-list{display:grid;gap:9px}.folder-card{display:flex;align-items:stretch;gap:7px;min-width:0;margin-left:calc(var(--depth,0) * 12px);padding:7px;background:var(--panel);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.folder-main{display:flex;align-items:center;gap:11px;flex:1;min-width:0;text-align:left;border:0;background:transparent;color:var(--ink);padding:7px 5px;border-radius:12px}.folder-glyph{display:grid;place-items:center;flex:0 0 43px;height:43px;border-radius:12px;background:var(--soft);color:var(--folder-color,var(--accent));font-size:23px}.folder-info{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}.folder-info strong{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.folder-info small{color:var(--muted);font-size:12px}.folder-chevron{color:var(--muted);font-size:22px}.folder-more{flex:0 0 43px;align-self:center;height:43px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-size:22px;line-height:1;white-space:nowrap}.folder-empty{text-align:center;padding:18px}.fab[hidden],.pill[hidden]{display:none!important}@media(max-width:400px){.content{padding-left:12px;padding-right:12px}.folder-heading strong{font-size:17px}.folder-heading .hint{font-size:11px}.compact{font-size:13px;padding:10px 11px}.folder-card{margin-left:calc(var(--depth,0) * 8px)}.folder-glyph{flex-basis:39px;height:39px}.folder-more{flex-basis:40px;height:40px}.folder-info strong{font-size:14px}}
+/* ---------- 셸 ---------- */
+#app{position:relative;width:100%;max-width:820px;height:100vh;margin:0 auto;display:flex;flex-direction:column;
+  overflow:hidden;--screen:var(--bg);background:var(--screen)}
+@supports(height:100dvh){#app{height:100dvh}}
+#app.list-screen{--screen:var(--surface)}
+.appbar{flex:none;display:flex;align-items:center;gap:6px;min-height:54px;padding:calc(6px + env(safe-area-inset-top)) 8px 6px 14px;
+  background:var(--screen);border-bottom:1px solid transparent;transition:border-color .2s;z-index:6}
+.appbar.scrolled{border-bottom-color:var(--line2)}
+.apptitle{flex:1;min-width:0}
+.apptitle h1{margin:0;font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.apptitle p{margin:2px 0 0;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.appacts{display:flex;align-items:center;gap:2px;flex:none}
+.backbtn{display:flex;align-items:center;justify-content:center;min-width:30px;height:36px;padding:0 2px;margin-left:-6px;
+  color:var(--accent);font-size:15px;font-weight:500;border-radius:9px}
+.backbtn .ic{width:25px;height:25px}
+.icbtn{width:38px;height:38px;display:grid;place-items:center;border-radius:10px;color:var(--ink)}
+.icbtn:active{background:var(--press)}
+.icbtn.on{color:var(--amber)}
+.textbtn{font-size:14px;font-weight:600;color:var(--accent);padding:8px 10px;border-radius:9px}
 
-/* v1.6.1: clean home with compact folder list and full-width note rows */
-.content{padding:16px 15px calc(95px + env(safe-area-inset-bottom))}.home-search{margin-bottom:20px}.home-search .search{border-radius:17px;padding:14px 15px;box-shadow:0 2px 10px rgba(21,32,68,.025)}
-.folder-heading{margin:0 0 11px;padding:0 2px;align-items:center}.folder-heading strong{font-size:17px}.folder-heading .hint{display:none}.folder-heading .compact{font-size:12px;padding:9px 12px;border-radius:11px}
-.folder-list{gap:7px}.folder-card{padding:3px 7px;margin-left:calc(var(--depth,0) * 9px);min-height:61px;border-radius:15px;box-shadow:none;align-items:center;gap:3px}.folder-main{padding:6px 4px;gap:10px}.folder-glyph{flex-basis:37px;height:37px;border-radius:10px;font-size:21px}.folder-info strong{font-size:14px}.folder-info small{font-size:11px}.folder-chevron{font-size:20px}.folder-more{flex-basis:37px;height:37px;border-radius:10px;font-size:21px}.folder-empty{padding:9px}
-.home-notes-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 1px 12px}.home-notes-heading strong{font-size:17px}.home-notes-heading .hint{margin:3px 0 0}.home-note-controls{display:flex;gap:7px;align-items:center}.home-note-controls .action,.home-note-controls .field{font-size:12px!important;padding:9px!important;border-radius:11px;min-height:38px}.home-notes .cards{display:grid;grid-template-columns:1fr;gap:8px}.home-notes .note{width:100%;min-height:101px;max-height:140px;border-radius:16px;padding:14px 15px;gap:6px;box-shadow:none}.home-notes .note .nTitle{font-size:15px}.home-notes .note .preview{font-size:12px;line-height:1.45;-webkit-line-clamp:2}.home-notes .note .meta{font-size:11px}.home-filterbar{display:flex;align-items:center;gap:8px;margin:10px 2px 0;overflow-x:auto;scrollbar-width:none}.home-filterbar .chip{padding:7px 12px;font-size:12px}.home-filterbar .chip:last-child{margin-right:4px}.fab{display:none!important}
-@media(max-width:410px){.home-notes-heading{align-items:flex-start;flex-wrap:wrap}.home-note-controls{width:100%;justify-content:flex-end}.folder-card{margin-left:calc(var(--depth,0) * 6px)}}
+.searchbar{flex:none;padding:0 14px 9px;background:var(--screen)}
+.search{display:flex;align-items:center;gap:7px;height:38px;padding:0 10px;border-radius:10px;background:var(--fill)}
+.search .ic{width:17px;height:17px;color:var(--faint)}
+.search input{flex:1;min-width:0;height:100%;border:0;background:none;font-size:16px;color:var(--ink)}
+.search input::placeholder{color:var(--faint)}
+.search input::-webkit-search-cancel-button{display:none}
+.qclear{flex:none;width:22px;height:22px;border-radius:50%;background:var(--faint);color:var(--surface);font-size:11px;
+  display:grid;place-items:center;line-height:1}
 
-/* v1.6.3: folder navigation back control */
-.top-brand-group{display:flex;align-items:center;gap:9px;min-width:0}.top-back{border:1px solid var(--line);border-radius:13px;background:var(--panel);color:var(--ink);width:42px;height:42px;flex-shrink:0;font-size:30px;line-height:1;display:grid;place-items:center}.top-back[hidden]{display:none!important}.top-brand-group>.brand,.top-brand-group>div{min-width:0}@media(max-width:380px){.top-back{width:38px;height:38px}.top-brand-group{gap:6px}.brand{font-size:21px}}
+.main{flex:1;min-height:0;overflow-y:auto;overscroll-behavior-y:contain;background:var(--screen);
+  padding:8px 0 calc(96px + env(safe-area-inset-bottom));scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.main::-webkit-scrollbar{display:none}
 
-/* v1.7.0: PWA · standalone and mobile input polish */
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden}body{overflow-x:hidden}button,a,input,textarea,select,.note,.folder-card,.chip{touch-action:manipulation;-webkit-touch-callout:none}@media(display-mode:standalone){.toast{bottom:calc(100px + env(safe-area-inset-bottom))}}
-</style></head><body><div id="app"><header class="top"><div class="bar"><div class="top-brand-group"><button class="top-back" id="folderBack" type="button" title="이전 폴더" aria-label="이전 폴더로 돌아가기" hidden>‹</button><div><div class="brand">✦ 모아노트</div><div class="sub" id="subtitle">나만의 로컬 노트</div></div></div><button class="pill" id="topAction">+ 만들기</button></div></header><main class="content" id="view"></main><button class="fab" id="fab" title="폴더 또는 노트 만들기">+</button><nav class="nav"><button data-tab="all" class="active"><span class="symbol">▤</span>전체 노트</button><button data-tab="favorites"><span class="symbol">☆</span>즐겨찾기</button><button data-tab="settings"><span class="symbol">⚙</span>설정</button></nav></div>
-<section class="editor" id="editor"><div class="editorhead"><div class="bar"><button class="action" id="backBtn">← 돌아가기</button><span class="hint" id="saveStatus">자동 저장</span><button class="action" id="moreBtn">···</button></div></div><div class="editinside"><input class="titleinput" id="noteTitle" maxlength="140" placeholder="노트 제목"><textarea class="bodyinput" id="noteBody" placeholder="여기에 자유롭게 기록해 보세요."></textarea><div class="hint" id="editedAt"></div></div><div class="foottools"><button class="action" id="folderBtn">▦ 폴더</button><button class="action" id="favoriteBtn">☆ 즐겨찾기</button><button class="action primary" id="shareBtn">↗ 공유</button></div></section>
-<div class="modal" id="modal"><div class="sheet"><div class="bar"><h3 id="modalTitle"></h3><button class="iconbtn" id="closeModal">✕</button></div><div id="modalContent"></div></div></div><div class="toast" id="toast"></div><input type="file" id="importFile" accept=".json,application/json" hidden>
+/* ---------- 목록 공통 ---------- */
+.sec{margin:0 14px 20px}
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 6px 7px}
+.sec-head>span{font-size:12.5px;font-weight:600;color:var(--muted)}
+.sec-link{font-size:12.5px;font-weight:600;color:var(--accent);padding:2px 1px;white-space:nowrap}
+.card{background:var(--surface);border:1px solid var(--line2);border-radius:13px;overflow:hidden}
+
+.row{position:relative;display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;padding:11px 14px;
+  color:var(--ink);border:0;background:none}
+.row+.row::before{content:"";position:absolute;left:14px;right:0;top:0;height:1px;background:var(--line2)}
+.row:active{background:var(--press)}
+.row.sel{background:var(--soft)}
+.row-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.row-title{font-size:calc(16px * var(--fs));font-weight:600;line-height:1.32;letter-spacing:-.01em;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row-snip{font-size:calc(13.5px * var(--fs));line-height:1.42;color:var(--muted);display:-webkit-box;
+  -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.row-meta{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--faint);min-width:0;white-space:nowrap;margin-top:1px}
+.fdot{flex:none;width:6px;height:6px;border-radius:50%;background:var(--c,var(--faint))}
+.fname{max-width:38%;overflow:hidden;text-overflow:ellipsis}
+.mdot{opacity:.55}
+.flags{margin-left:auto;display:flex;align-items:center;gap:7px;color:var(--amber)}
+.flags .ic{width:13px;height:13px}
+.row-chev{align-self:center;color:var(--faint);flex:none}
+.row-chev .ic{width:18px;height:18px}
+.folder-row{align-items:center;padding:9px 14px 9px calc(14px + var(--d,0) * 20px)}
+.folder-ic{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;
+  background:var(--soft);background:color-mix(in srgb,var(--c,var(--accent)) 13%,var(--surface));color:var(--c,var(--accent))}
+.folder-ic .ic{width:17px;height:17px}
+.row-sub{font-size:12px;color:var(--muted)}
+.chips{display:flex;align-items:center;gap:7px;overflow-x:auto;padding:10px 12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 12px;border-radius:99px;
+  background:var(--fill);color:var(--ink);font-size:13px;font-weight:500;white-space:nowrap}
+.chip em{font-style:normal;font-size:11px;color:var(--faint)}
+.chip .ic{width:14px;height:14px;color:var(--muted)}
+.chip.on{background:var(--soft);color:var(--accent)}
+.subchips{padding:2px 14px 10px}
+.plain{background:var(--screen)}
+.plain .row{padding:12px 16px}
+.plain .row+.row::before{left:16px;right:0}
+
+.slabel{padding:14px 16px 6px;font-size:12px;font-weight:600;color:var(--muted);background:var(--screen)}
+.slabel:first-child{padding-top:8px}
+
+.empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:46px 24px;color:var(--muted)}
+.empty .ic{width:34px;height:34px;color:var(--faint);margin-bottom:2px}
+.empty strong{font-size:16px;font-weight:600;color:var(--ink)}
+.empty p{margin:0;font-size:13px;line-height:1.55;max-width:270px}
+.empty .btn{margin-top:10px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 16px;border-radius:10px;
+  background:var(--fill);color:var(--ink);font-size:14px;font-weight:600;white-space:nowrap}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.danger{background:var(--danger);color:#fff}
+.btn.wide{width:100%}
+.btn:active{opacity:.82}
+
+.home-foot{margin:4px 18px 18px;text-align:center;font-size:11.5px;line-height:1.6;color:var(--faint)}
+
+/* ---------- 선택 모드 ---------- */
+.selbox{flex:none;width:22px;height:22px;margin-top:7px;border-radius:50%;border:1.5px solid var(--faint);
+  display:grid;place-items:center;color:#fff}
+.selbox.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.selbox .ic{width:13px;height:13px}
+.bulkbar{position:absolute;left:0;right:0;bottom:0;display:flex;background:var(--surface);border-top:1px solid var(--line2);
+  padding:5px 5px calc(5px + env(safe-area-inset-bottom));z-index:12}
+.bulkbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;border-radius:9px;
+  font-size:11px;color:var(--ink)}
+.bulkbar button:active{background:var(--press)}
+.bulkbar button.danger{color:var(--danger)}
+.bulkbar .ic{width:21px;height:21px}
+
+/* ---------- 하단 탭 / FAB ---------- */
+.tabbar{flex:none;display:flex;background:var(--screen);border-top:1px solid var(--line2);
+  padding-bottom:env(safe-area-inset-bottom);z-index:9}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:52px;
+  color:var(--faint);font-size:10.5px;font-weight:500}
+.tab .ic{width:23px;height:23px}
+.tab.active{color:var(--accent)}
+.fab{position:absolute;right:16px;bottom:calc(68px + env(safe-area-inset-bottom));width:52px;height:52px;border-radius:50%;
+  background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;z-index:8;
+  box-shadow:0 6px 20px rgba(43,48,120,.26)}
+.fab .ic{width:25px;height:25px}
+.fab:active{transform:scale(.96)}
+
+/* ---------- 설정 ---------- */
+.sgroup{margin:0 14px 22px}
+.sgroup-title{padding:0 6px 7px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.sgroup-card{background:var(--surface);border:1px solid var(--line2);border-radius:13px;overflow:hidden}
+.srow{position:relative;display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:11px 14px;
+  text-align:left;font-size:15.5px;color:var(--ink)}
+.srow+.srow::before{content:"";position:absolute;left:14px;right:0;top:0;height:1px;background:var(--line2)}
+.srow:active{background:var(--press)}
+.srow-label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sval{flex:none;max-width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13.5px;color:var(--muted)}
+.schev{flex:none;color:var(--faint)}
+.schev .ic{width:17px;height:17px}
+.sfoot{padding:8px 6px 0;font-size:11.5px;line-height:1.55;color:var(--faint)}
+.srow.danger{justify-content:center;color:var(--danger);font-weight:600}
+
+/* ---------- 에디터 ---------- */
+.editor{position:fixed;inset:0;z-index:40;display:none;flex-direction:column;background:var(--surface)}
+.editor.open{display:flex}
+.ed-head{flex:none;background:var(--surface);border-bottom:1px solid var(--line2)}
+.ed-head-in{display:flex;align-items:center;gap:6px;max-width:820px;margin:0 auto;
+  padding:calc(6px + env(safe-area-inset-top)) 10px 6px 6px;min-height:52px}
+.ed-back{display:flex;align-items:center;gap:1px;padding:6px 6px;border-radius:8px;font-size:15.5px;color:var(--accent);font-weight:500}
+.ed-back .ic{width:24px;height:24px}
+.ed-status{flex:1;min-width:0;text-align:center;font-size:11.5px;color:var(--faint);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ed-acts{display:flex;flex:none}
+.ed-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.ed-scroll::-webkit-scrollbar{display:none}
+.ed-in{max-width:720px;margin:0 auto;padding:12px 20px 60px}
+.ed-title{display:block;width:100%;border:0;background:none;font-size:calc(24px * var(--fs));font-weight:700;
+  letter-spacing:-.02em;line-height:1.3;color:var(--ink);padding:6px 0 4px}
+.ed-title::placeholder{color:var(--faint)}
+.ed-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11.5px;color:var(--faint);padding:0 0 14px}
+.meta-folder{display:inline-flex;align-items:center;gap:1px;font-size:11.5px;color:var(--muted)}
+.meta-folder .ic{width:13px;height:13px}
+.ed-body{display:block;width:100%;min-height:calc(100dvh - 260px);border:0;background:none;resize:none;
+  font-size:calc(16.5px * var(--fs));line-height:1.78;color:var(--ink);padding:0 0 40px;overflow:hidden}
+.ed-body::placeholder{color:var(--faint)}
+.ed-view{font-size:calc(16.5px * var(--fs));line-height:1.78;padding-bottom:40px}
+.ed-foot{flex:none;background:var(--surface);border-top:1px solid var(--line2);padding-bottom:env(safe-area-inset-bottom)}
+.editor.kbd .ed-foot{display:none}
+.ed-foot-in{display:flex;max-width:820px;margin:0 auto;padding:4px 6px}
+.ed-tool{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;font-size:10.5px;color:var(--muted)}
+.ed-tool .ic{width:21px;height:21px}
+.ed-tool .glyph{height:21px;line-height:21px;font-size:17px;font-weight:600}
+.ed-tool:active{color:var(--accent)}
+
+/* 미리보기(마크다운) */
+.pv-title{margin:6px 0 10px;font-size:calc(24px * var(--fs));font-weight:700;letter-spacing:-.02em;line-height:1.3}
+.pv-empty{color:var(--muted)}
+.md-h1{font-size:1.32em;font-weight:700;margin:.9em 0 .35em;line-height:1.4}
+.md-h2{font-size:1.14em;font-weight:700;margin:.85em 0 .3em;line-height:1.4}
+.md-p{margin:0 0 .55em;white-space:pre-wrap;overflow-wrap:anywhere}
+.md-gap{height:.55em}
+.md-li{display:flex;gap:8px;margin:0 0 .3em;overflow-wrap:anywhere}
+.md-bullet{flex:none;min-width:12px;color:var(--faint)}
+.md-quote{border-left:3px solid var(--line);padding-left:12px;margin:.3em 0 .6em;color:var(--muted)}
+.md-hr{border:0;border-top:1px solid var(--line);margin:1em 0}
+.md-check{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;padding:8px 2px;margin:0 0 2px;
+  font-size:inherit;line-height:1.55;color:var(--ink);border-radius:8px}
+.md-check:active{background:var(--press)}
+.md-check .box{flex:none;width:21px;height:21px;margin-top:2px;border-radius:6px;border:1.5px solid var(--faint);
+  display:grid;place-items:center;color:transparent}
+.md-check.done .box{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.md-check.done .txt{color:var(--faint);text-decoration:line-through}
+.md-check .box .ic{width:13px;height:13px}
+.md-tag{color:var(--accent)}
+
+/* ---------- 시트 ---------- */
+.scrim{position:fixed;inset:0;background:rgba(9,10,14,.42);opacity:0;pointer-events:none;transition:opacity .2s;z-index:60}
+.scrim.open{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;margin:0 auto;max-width:560px;max-height:88dvh;z-index:70;
+  display:flex;flex-direction:column;background:var(--surface);border-radius:18px 18px 0 0;
+  transform:translateY(102%);transition:transform .24s cubic-bezier(.32,.72,0,1);
+  padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -10px 40px rgba(0,0,0,.16)}
+.sheet.open{transform:none}
+.sheet-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px 6px}
+.sheet-head h2{margin:0;font-size:17px;font-weight:700;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sheet-close{flex:none;width:30px;height:30px;border-radius:50%;background:var(--fill);color:var(--muted);font-size:13px;
+  display:grid;place-items:center}
+.sheet-body{overflow-y:auto;padding:6px 18px calc(20px + env(safe-area-inset-bottom))}
+.picklist{display:flex;flex-direction:column;margin:0 -6px}
+.pickrow{position:relative;display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:12px 6px;
+  text-align:left;font-size:15.5px;color:var(--ink)}
+.pickrow+.pickrow::before{content:"";position:absolute;left:6px;right:0;top:0;height:1px;background:var(--line2)}
+.pickrow:active{background:var(--press)}
+.pick-label{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pick-label small{font-size:12px;color:var(--muted);line-height:1.4}
+.pickrow>.ic{width:19px;height:19px;color:var(--accent);flex:none}
+.pickrow.danger{color:var(--danger)}
+.pickrow.danger>.ic{color:var(--danger)}
+.sheet-text{margin:0 0 6px;font-size:13.5px;line-height:1.62;color:var(--muted)}
+.sheet-note{margin:12px 0 0;font-size:11.5px;line-height:1.55;color:var(--faint)}
+.sheet-actions{display:flex;gap:8px;margin-top:16px}
+.sheet-actions .btn{flex:1}
+.sheet-input{width:100%;height:46px;padding:0 13px;border-radius:11px;border:1px solid var(--line);
+  background:var(--bg);font-size:16px;color:var(--ink);margin:4px 0 2px}
+.sheet-input:focus{border-color:var(--accent)}
+.fmtgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:2px 0}
+.fmtbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:64px;
+  border-radius:12px;background:var(--fill);font-size:11.5px;color:var(--ink)}
+.fmtbtn b{font-size:17px;font-weight:700;line-height:1}
+.fmtbtn:active{opacity:.8}
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:8px 2px}
+.swatch{height:52px;border-radius:12px;border:3px solid transparent;display:grid;place-items:center;color:#fff}
+.swatch.on{border-color:var(--ink)}
+.swatch .ic{width:20px;height:20px}
+.doc h3{margin:18px 0 6px;font-size:14px;font-weight:700}
+.doc h3:first-child{margin-top:2px}
+.doc p,.doc li{font-size:13.5px;line-height:1.68;color:var(--ink2);margin:0 0 8px}
+.doc ul{padding-left:18px;margin:6px 0 10px}
+.doc b{font-weight:600;color:var(--ink)}
+.doc .q{color:var(--muted);font-size:12.5px;line-height:1.6}
+.rel{padding:13px 0;border-bottom:1px solid var(--line2)}
+.rel:last-child{border-bottom:0}
+.rel h4{margin:0 0 6px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}
+.rel ul{margin:0;padding-left:17px;color:var(--muted);font-size:13px;line-height:1.75}
+
+/* ---------- 토스트 ---------- */
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));z-index:90;max-width:calc(100vw - 40px);
+  transform:translate(-50%,8px);background:#23262c;color:#fff;font-size:13px;line-height:1.4;padding:10px 16px;
+  border-radius:12px;text-align:center;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- 데스크톱 ---------- */
+@media(min-width:900px){
+  #app{border-left:1px solid var(--line2);border-right:1px solid var(--line2)}
+  .toast{bottom:110px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<div id="app" class="screen-home">
+  <header class="appbar" id="appbar">
+    <button class="backbtn" id="backBtn" aria-label="뒤로" hidden></button>
+    <div class="apptitle"><h1 id="appTitle">모아노트</h1><p id="appSub"></p></div>
+    <div class="appacts" id="appActs"></div>
+  </header>
+  <div class="searchbar" id="searchbar" hidden></div>
+  <main class="main" id="main"></main>
+  <div class="bulkbar" id="bulkbar" hidden></div>
+  <nav class="tabbar" id="tabbar" aria-label="주요 메뉴"></nav>
+  <button class="fab" id="fab" aria-label="새 노트"></button>
+</div>
+
+<section class="editor" id="editor" aria-hidden="true">
+  <header class="ed-head">
+    <div class="ed-head-in">
+      <button class="ed-back" id="edBack" aria-label="노트 닫기"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span>노트</span></button>
+      <span class="ed-status" id="edStatus">저장됨</span>
+      <div class="ed-acts">
+        <button class="icbtn" id="edFav" aria-label="즐겨찾기"></button>
+        <button class="icbtn" id="edPin" aria-label="상단 고정"></button>
+        <button class="icbtn" id="edMore" aria-label="노트 메뉴"></button>
+      </div>
+    </div>
+  </header>
+  <div class="ed-scroll" id="edScroll">
+    <div class="ed-in">
+      <input class="ed-title" id="edTitle" placeholder="제목" maxlength="140" autocomplete="off">
+      <h1 class="pv-title" id="edViewTitle" hidden></h1>
+      <div class="ed-meta" id="edMeta"></div>
+      <textarea class="ed-body" id="edBody" placeholder="내용을 입력하세요.&#10;- [ ] 할 일&#10;#태그" spellcheck="false"></textarea>
+      <div class="ed-view" id="edView" hidden></div>
+    </div>
+  </div>
+  <footer class="ed-foot"><div class="ed-foot-in" id="edFootIn"></div></footer>
+</section>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true">
+  <div class="sheet-head"><h2 id="sheetTitle"></h2><button class="sheet-close" id="sheetClose" aria-label="닫기">✕</button></div>
+  <div class="sheet-body" id="sheetBody"></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="importFile" accept=".json,application/json" hidden>
+
 <script>
-(()=>{'use strict';
-const $=id=>document.getElementById(id),DB='moanote-db',STORE='state',APP_VERSION='1.7.0';let db=null,state={notes:[],folders:[{id:'default',name:'기본 폴더'}],theme:'system'},tab='all',filter='all',search='',editing=null,saveTimer=0,toastTimer=0,multiMode=false,selectedNotes=new Set();
-const id=()=>globalThis.crypto?.randomUUID?.()||('n'+Date.now()+Math.random().toString(36).slice(2));
-const escapeHtml=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=x=>new Date(x).toLocaleDateString('ko-KR',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
-function toast(s){$('toast').textContent=s;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2400)}
-function openDB(){return new Promise((resolve,reject)=>{let r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
-function readDB(){return new Promise((resolve,reject)=>{let tx=db.transaction(STORE,'readonly'),r=tx.objectStore(STORE).get('app');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
-function writeDB(){if(!db)return Promise.reject(new Error('DB 미연결'));return new Promise((resolve,reject)=>{let tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(state,'app');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
-async function save(){try{await writeDB();if(editing)$('saveStatus').textContent='✓ 저장됨'}catch(e){toast('저장 실패 · JSON 백업을 이용하세요');console.error(e)}}
-function scheduleSave(){if(editing)$('saveStatus').textContent='저장 중…';clearTimeout(saveTimer);saveTimer=setTimeout(save,350)}
-function applyTheme(){let darkMode=state.theme==='dark'||state.theme==='system'&&matchMedia('(prefers-color-scheme: dark)').matches;document.body.classList.toggle('dark',darkMode);let themeMeta=$('themeColor');if(themeMeta)themeMeta.setAttribute('content',darkMode?'#101522':'#f6f7fb')}
-function folderName(fid){return state.folders.find(f=>f.id===fid)?.name||'기본 폴더'}
-function selectTab(t){flushEditor();multiMode=false;selectedNotes.clear();tab=t;filter='all';search='';render()}
-function render(){let back=$('folderBack');back.hidden=!(tab==='all'&&filter!=='all');document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab));$('fab').hidden=tab==='settings';$('topAction').hidden=tab==='settings';$('subtitle').textContent=({all:'내 모든 기록',favorites:'중요한 기록 모아보기',settings:'저장 및 앱 설정'})[tab]||'모아노트';if(tab==='settings')return renderSettings();renderNotes()}
-function renderFolderSection(){let rows=[];let seen=new Set();let walk=(parent,depth)=>{for(let f of folderChildren(parent)){if(seen.has(f.id))continue;seen.add(f.id);let count=state.notes.filter(n=>!n.deletedAt&&n.folderId===f.id).length;rows.push(`<div class="folder-card" style="--depth:${Math.min(depth,5)}"><button class="folder-main" data-openfolder="${escapeHtml(f.id)}"><span class="folder-glyph" style="--folder-color:${safeColor(f.color)}">▣</span><span class="folder-info"><strong>${escapeHtml(f.name)}</strong><small>${depth?'하위 폴더 · ':''}노트 ${count}개</small></span><span class="folder-chevron">›</span></button><button class="folder-more" data-folderactions="${escapeHtml(f.id)}" aria-label="${escapeHtml(f.name)} 관리 메뉴">···</button></div>`);walk(f.id,depth+1)}};walk('default',0);let rootCount=state.notes.filter(n=>!n.deletedAt&&n.folderId==='default').length;return `<div class="folder-heading"><div><strong>내 폴더</strong><p class="hint">폴더를 눌러 열고, ··· 메뉴에서 관리하세요.</p></div><button class="action primary compact" id="newFolder">＋ 새 폴더</button></div><div class="folder-list"><div class="folder-card"><button class="folder-main" data-openfolder="default"><span class="folder-glyph">▦</span><span class="folder-info"><strong>기본 폴더</strong><small>노트 ${rootCount}개 · 최상위</small></span><span class="folder-chevron">›</span></button><button class="folder-more" data-child="default" aria-label="기본 폴더에 하위 폴더 만들기">＋</button></div>${rows.join('')||'<p class="hint folder-empty">아직 추가한 폴더가 없어요. 새 폴더를 만들어 보세요.</p>'}</div>`}
-function renderHomeFolders(){
-  multiMode=false;selectedNotes.clear();
-  const q=search.trim().toLocaleLowerCase('ko');
-  const matches=state.folders.filter(f=>f.id!=='default'&&(!q||f.name.toLocaleLowerCase('ko').includes(q)||state.notes.some(n=>!n.deletedAt&&n.folderId===f.id&&(n.title+' '+n.body).toLocaleLowerCase('ko').includes(q))));
-  const folders=[state.folders.find(f=>f.id==='default')||{id:'default',name:'기본 폴더'},...matches];
-  const rows=folders.filter(f=>f.id==='default'||matches.includes(f)).map(f=>{
-    let count=state.notes.filter(n=>!n.deletedAt&&n.folderId===f.id).length;
-    return `<div class="folder-card"><button class="folder-main" data-openfolder="${escapeHtml(f.id)}"><span class="folder-glyph" style="--folder-color:${safeColor(f.color)}">▦</span><span class="folder-info"><strong>${escapeHtml(f.name)}</strong><small>노트 ${count}개${f.id==='default'?' · 기본':''}</small></span><span class="folder-chevron">›</span></button><button class="folder-more" ${f.id==='default'?'data-child="default"':'data-folderactions="'+escapeHtml(f.id)+'"'} aria-label="${escapeHtml(f.name)} 관리">${f.id==='default'?'＋':'···'}</button></div>`;
+(() => {
+'use strict';
+
+/* ---------- 기본 ---------- */
+const $ = id => document.getElementById(id);
+const DB = 'moanote-db', STORE = 'state', APP_VERSION = '1.8.0';
+const THEME_COLOR = { light: '#f4f4f2', dark: '#0f1012' };
+const FONT_SCALE = { small: 0.94, normal: 1, large: 1.1 };
+
+const ICONS = {
+  back: '<path d="M15 5l-7 7 7 7"/>',
+  chev: '<path d="M9 5l7 7-7 7"/>',
+  dots: '<circle cx="5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.4" fill="currentColor" stroke="none"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+  star: '<path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.6 9.7l5.8-.8z"/>',
+  starFill: '<path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.6 9.7l5.8-.8z" fill="currentColor"/>',
+  pin: '<path d="M9 4h6l-1 5 3 3v1H7v-1l3-3z"/><path d="M12 13v7"/>',
+  pinFill: '<path d="M9 4h6l-1 5 3 3v1H7v-1l3-3z" fill="currentColor"/><path d="M12 13v7"/>',
+  folder: '<path d="M3.5 7.5A2 2 0 0 1 5.5 5.5h3.2l1.8 2h8A2 2 0 0 1 20.5 9.5v7a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/>',
+  check: '<path d="M4.5 12.5l5 5 10-11"/>',
+  boxcheck: '<path d="M4.5 5.5h15v13h-15z"/><path d="M8.2 12.2l2.6 2.6 5-5.4"/>',
+  trash: '<path d="M4 7h16M9 7V4.8h6V7M6.5 7l.8 13h9.4l.8-13"/>',
+  pencil: '<path d="M4 20l4.2-1 10-10a2.1 2.1 0 0 0-3-3l-10 10z"/>',
+  share: '<path d="M12 15V4M8 7.5L12 3.5l4 4"/><path d="M5 13v5.5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V13"/>',
+  eye: '<path d="M2.5 12S6 6.5 12 6.5 21.5 12 21.5 12 18 17.5 12 17.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+  note: '<path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4"/><path d="M9 12h6M9 15.5h6"/>',
+  gear: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/>',
+  move: '<path d="M3.5 7.5A2 2 0 0 1 5.5 5.5h3.2l1.8 2h8A2 2 0 0 1 20.5 9.5v7a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="M12 11v5M9.8 13.8L12 16l2.2-2.2"/>',
+  sort: '<path d="M8 5v14M8 19l-3-3M16 19V5M16 5l3 3"/>',
+  download: '<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/>',
+  upload: '<path d="M12 15V4M7.5 8.5L12 4l4.5 4.5"/><path d="M5 19h14"/>',
+  doc: '<path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4"/><path d="M9 12h6M9 15.5h6M9 16v.01"/>'
+};
+const icon = (name, cls) => '<svg class="ic ' + (cls || '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || '') + '</svg>';
+
+const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uid = () => (globalThis.crypto && crypto.randomUUID) ? crypto.randomUUID() : ('n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8));
+const escapeRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/* ---------- 상태 ---------- */
+let db = null;
+let state = defaults();
+let view = { name: 'home', tab: 'notes', query: '' };
+let navStack = [];
+let selectMode = false;
+const selected = new Set();
+let editing = null, isNewNote = false, edMode = 'edit';
+let saveTimer = 0, toastTimer = 0;
+let listScroll = 0;
+let sheetResolve = null;
+
+function defaults() {
+  return { notes: [], folders: [{ id: 'default', name: '기본 폴더' }], theme: 'system', sort: 'recent', fontSize: 'normal' };
+}
+function normalize(saved) {
+  const s = Object.assign(defaults(), saved || {});
+  if (!Array.isArray(s.notes)) s.notes = [];
+  if (!Array.isArray(s.folders) || !s.folders.length) s.folders = [{ id: 'default', name: '기본 폴더' }];
+  if (!s.folders.some(f => f && f.id === 'default')) s.folders.unshift({ id: 'default', name: '기본 폴더' });
+  s.folders = s.folders.filter(f => f && f.id).map(f => ({ ...f, name: String(f.name || '폴더').slice(0, 35) }));
+  const ids = new Set(s.folders.map(f => f.id));
+  s.notes = s.notes.filter(n => n && typeof n === 'object' && n.id).map(n => ({
+    ...n,
+    title: typeof n.title === 'string' ? n.title : '',
+    body: typeof n.body === 'string' ? n.body : '',
+    folderId: ids.has(n.folderId) ? n.folderId : 'default',
+    created: Number(n.created) || Number(n.updated) || Date.now(),
+    updated: Number(n.updated) || Number(n.created) || Date.now()
+  }));
+  if (!['system', 'light', 'dark'].includes(s.theme)) s.theme = 'system';
+  if (!['recent', 'created', 'oldest', 'title'].includes(s.sort)) s.sort = 'recent';
+  if (!['small', 'normal', 'large'].includes(s.fontSize)) s.fontSize = 'normal';
+  return s;
+}
+function openDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB, 1);
+    req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains(STORE)) req.result.createObjectStore(STORE); };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
   });
-  $('view').innerHTML=`<div class="home-search"><input class="search" id="search" placeholder="⌕  폴더 또는 노트 검색" value="${escapeHtml(search)}" aria-label="폴더 또는 노트 검색"></div><div class="folder-heading"><div><strong>내 폴더 <span class="hint">${folders.length}개</span></strong><p class="hint">폴더를 열어 노트를 확인하세요.</p></div><button class="action primary compact" id="newFolder">＋ 새 폴더</button></div><div class="folder-list">${rows.join('')}</div>`;
-  $('search').oninput=e=>{search=e.target.value;const pos=e.target.selectionStart;renderHomeFolders();$('search').focus();$('search').setSelectionRange(pos,pos)};
-  $('newFolder').onclick=()=>addFolder('default');
-  document.querySelectorAll('[data-child]').forEach(b=>b.onclick=()=>addFolder(b.dataset.child));
-  document.querySelectorAll('[data-folderactions]').forEach(b=>b.onclick=()=>folderActions(b.dataset.folderactions));
-  document.querySelectorAll('[data-openfolder]').forEach(b=>b.onclick=()=>{filter=b.dataset.openfolder;search='';renderNotes()});
 }
-function renderNotes(){if(tab==='all'&&filter==='all')return renderHomeFolders();let list=state.notes.filter(n=>!n.deletedAt).filter(n=>tab!=='favorites'||n.favorite).filter(n=>filter==='all'||n.folderId===filter).filter(n=>(n.title+' '+n.body).toLowerCase().includes(search.toLowerCase())).sort((a,b)=>(!!b.pinned-!!a.pinned)||(state.sort==='oldest'?a.updated-b.updated:state.sort==='title'?(a.title||'').localeCompare(b.title||'','ko'):b.updated-a.updated));let isFav=tab==='favorites';let folderBlock='';let currentFolder=filter==='all'?'전체 노트':folderName(filter);let currentPath=filter==='all'?'모든 폴더의 노트를 보고 있어요.':folderPath(filter);$('view').innerHTML=`${!isFav?`<div class="home-search"><input class="search" id="search" placeholder="⌕  제목이나 내용 검색" value="${escapeHtml(search)}"></div>${folderBlock}<div class="home-filterbar"><button class="chip" id="showAllNotes">‹ 폴더 목록</button>${filter!=='all'?`<span class="chip active">▦ ${escapeHtml(currentFolder)}</span>`:''}${filter!=='all'?folderChildren(filter).map(f=>`<button class="chip" data-enterfolder="${escapeHtml(f.id)}">▦ ${escapeHtml(f.name)}</button>`).join(''):''}</div>`:`<div class="home-search"><input class="search" id="search" placeholder="⌕  즐겨찾기 검색" value="${escapeHtml(search)}"></div>`}<div class="home-notes"><div class="home-notes-heading"><div><strong>${isFav?'즐겨찾기':'내 노트'} <span class="hint">${list.length}개</span></strong>${filter!=='all'?`<p class="hint">${escapeHtml(currentPath)}</p>`:''}</div><div class="home-note-controls"><button class="action" id="multiToggle" style="padding:8px">${multiMode?'선택 종료':'☑ 여러 개 선택'}</button><select class="field" id="sortNotes" aria-label="노트 정렬" style="width:auto;font-size:13px;padding:8px"><option value="recent">최근 수정</option><option value="oldest">오래된 순</option><option value="title">제목 순</option></select></div></div>${multiMode?`<div class="bulkbar"><strong>${selectedNotes.size}개 선택</strong><button class="action" id="selectAll">전체 선택</button><button class="action" id="bulkMove">폴더 이동</button><button class="action" id="bulkFavorite">★ 즐겨찾기</button><button class="action danger" id="bulkDelete">휴지통</button></div>`:''}<div class="cards">${list.map(n=>`<button class="note ${selectedNotes.has(n.id)?'selected':''}" data-note="${escapeHtml(n.id)}"><span class="nTitle">${n.pinned?'📌 ':''}${multiMode?(selectedNotes.has(n.id)?'☑ ':'□ '):''}${n.favorite?'★ ':''}${escapeHtml(n.title||'제목 없음')}</span><span class="preview">${escapeHtml(n.body||'내용을 작성해 보세요')}</span><span class="meta"><span><i class="folderDot" style="background:${safeColor(state.folders.find(f=>f.id===n.folderId)?.color)}"></i>${escapeHtml(folderName(n.folderId))}</span><span>${fmt(n.updated)}</span></span></button>`).join('')}</div>${list.length?'':'<div class="empty"><strong>아직 노트가 없어요</strong>상단 만들기 버튼으로 첫 기록을 만들어 보세요.</div>'}</div>`;$('sortNotes').value=state.sort||'recent';$('sortNotes').onchange=e=>{state.sort=e.target.value;save();renderNotes()};$('search').addEventListener('input',e=>{search=e.target.value;let p=e.target.selectionStart;renderNotes();$('search').focus();$('search').setSelectionRange(p,p)});let showAll=$('showAllNotes');if(showAll)showAll.onclick=()=>{filter='all';renderNotes()};let newFolderBtn=$('newFolder');if(newFolderBtn)newFolderBtn.onclick=()=>addFolder('default');document.querySelectorAll('[data-child]').forEach(b=>b.onclick=()=>addFolder(b.dataset.child));document.querySelectorAll('[data-folderactions]').forEach(b=>b.onclick=()=>folderActions(b.dataset.folderactions));document.querySelectorAll('[data-openfolder]').forEach(b=>b.onclick=()=>{filter=b.dataset.openfolder;renderNotes()});document.querySelectorAll('[data-enterfolder]').forEach(b=>b.onclick=()=>{filter=b.dataset.enterfolder;renderNotes()});$('multiToggle').onclick=()=>{multiMode=!multiMode;selectedNotes.clear();renderNotes()};if(multiMode){$('selectAll').onclick=()=>{list.forEach(n=>selectedNotes.add(n.id));renderNotes()};$('bulkMove').onclick=()=>{if(!selectedNotes.size)return toast('먼저 노트를 선택하세요');folderPicker('선택한 노트 이동',async target=>{state.notes.filter(n=>selectedNotes.has(n.id)).forEach(n=>{n.folderId=target;n.updated=Date.now()});await save();multiMode=false;selectedNotes.clear();renderNotes();toast('노트를 이동했어요')})};$('bulkFavorite').onclick=async()=>{state.notes.filter(n=>selectedNotes.has(n.id)).forEach(n=>n.favorite=true);await save();multiMode=false;selectedNotes.clear();renderNotes();toast('즐겨찾기 등록 완료')};$('bulkDelete').onclick=async()=>{if(!selectedNotes.size||!confirm(`${selectedNotes.size}개 노트를 휴지통으로 이동할까요?`))return;state.notes.filter(n=>selectedNotes.has(n.id)).forEach(n=>n.deletedAt=Date.now());await save();selectedNotes.clear();multiMode=false;renderNotes();toast('휴지통으로 이동했어요')}}document.querySelectorAll('[data-note]').forEach(b=>b.onclick=()=>{if(multiMode){selectedNotes.has(b.dataset.note)?selectedNotes.delete(b.dataset.note):selectedNotes.add(b.dataset.note);renderNotes()}else openEditor(b.dataset.note)})}
-function safeColor(c){return /^#[0-9a-fA-F]{6}$/.test(c||'')?c:'#e6a648'}
-function folderChildren(parent){return state.folders.filter(f=>f.id!=='default'&&(f.parentId||'default')===parent)}
-function folderPath(fid){let parts=[],seen=new Set();while(fid&&fid!=='default'&&!seen.has(fid)){seen.add(fid);let f=state.folders.find(x=>x.id===fid);if(!f)break;parts.unshift(f.name);fid=f.parentId||'default'}return '기본 폴더'+(parts.length?' / '+parts.join(' / '):'')}
-function descendants(fid){let found=new Set(),walk=x=>{for(let f of folderChildren(x))if(!found.has(f.id)){found.add(f.id);walk(f.id)}};walk(fid);return found}
-function folderPicker(title,onPick,excluded=[]){let blocked=new Set(excluded);let options=state.folders.filter(f=>!blocked.has(f.id));showModal(title,`<p class="hint">이동할 폴더를 선택하세요. 저장 즉시 적용됩니다.</p><div style="display:grid;gap:6px">${options.map(f=>`<button class="choicebtn" data-pick="${escapeHtml(f.id)}"><span class="choiceicon">▦</span><span><strong>${escapeHtml(f.name)}</strong><small>${escapeHtml(folderPath(f.id))}</small></span></button>`).join('')}</div>`);document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=async()=>{let target=b.dataset.pick;closeModal();await onPick(target)})}
-function moveFolder(fid){let f=state.folders.find(x=>x.id===fid);if(!f||fid==='default')return;folderPicker('폴더 이동 · '+f.name,async target=>{if(target===fid||descendants(fid).has(target)){toast('자기 폴더 안으로 이동할 수 없어요');return}f.parentId=target;await save();render();toast('폴더 이동 완료')},[fid,...descendants(fid)])}
-function folderActions(fid){let f=state.folders.find(x=>x.id===fid);if(!f)return;showModal('폴더 관리 · '+escapeHtml(f.name),`<p class="hint">이 폴더에서 실행할 작업을 선택해 주세요.</p><button class="choicebtn" id="folderActOpen"><span class="choiceicon">▣</span><span><strong>폴더 열기</strong><small>노트와 하위 폴더 확인</small></span></button><button class="choicebtn" id="folderActChild"><span class="choiceicon">＋</span><span><strong>하위 폴더 만들기</strong><small>이 폴더 안에 새 폴더 생성</small></span></button><button class="choicebtn" id="folderActMove"><span class="choiceicon">↗</span><span><strong>다른 폴더로 이동</strong><small>하위 내용까지 함께 이동</small></span></button><button class="choicebtn" id="folderActColor"><span class="choiceicon">◉</span><span><strong>폴더 색상 변경</strong><small>목록에 표시할 색상 선택</small></span></button><button class="choicebtn" id="folderActRename"><span class="choiceicon">✎</span><span><strong>폴더 이름 변경</strong><small>폴더 이름 수정</small></span></button><button class="choicebtn" id="folderActDelete"><span class="choiceicon" style="color:var(--warn)">♲</span><span><strong style="color:var(--warn)">폴더 삭제</strong><small>내용은 상위 폴더로 이동</small></span></button>`);$('folderActOpen').onclick=()=>{closeModal();tab='all';filter=fid;render()};$('folderActChild').onclick=()=>{closeModal();addFolder(fid)};$('folderActMove').onclick=()=>moveFolder(fid);$('folderActColor').onclick=()=>chooseFolderColor(fid);$('folderActRename').onclick=async()=>{closeModal();let v=prompt('새 폴더 이름',f.name);if(v?.trim()){f.name=v.trim().slice(0,35);await save();render();toast('이름을 변경했어요')}};$('folderActDelete').onclick=async()=>{closeModal();let parent=f.parentId||'default';if(confirm(`“${f.name}” 폴더를 삭제할까요? 안의 노트와 하위 폴더는 상위 폴더로 이동합니다.`)){state.notes.forEach(n=>{if(n.folderId===fid)n.folderId=parent});state.folders.forEach(x=>{if(x.parentId===fid)x.parentId=parent});state.folders=state.folders.filter(x=>x.id!==fid);await save();render();toast('폴더를 삭제했어요')}}}
-function renderFolders(){multiMode=false;selectedNotes.clear();let rows=[];let seen=new Set();let walk=(parent,depth)=>{for(let f of folderChildren(parent)){if(seen.has(f.id))continue;seen.add(f.id);let count=state.notes.filter(n=>!n.deletedAt&&n.folderId===f.id).length;rows.push(`<div class="folder-card" style="--depth:${Math.min(depth,5)}"><button class="folder-main" data-openfolder="${escapeHtml(f.id)}"><span class="folder-glyph" style="--folder-color:${safeColor(f.color)}">▣</span><span class="folder-info"><strong>${escapeHtml(f.name)}</strong><small>${depth?'하위 폴더 · ':''}노트 ${count}개</small></span><span class="folder-chevron">›</span></button><button class="folder-more" data-folderactions="${escapeHtml(f.id)}" aria-label="${escapeHtml(f.name)} 관리 메뉴">···</button></div>`);walk(f.id,depth+1)}};walk('default',0);let allCount=state.notes.filter(n=>!n.deletedAt&&n.folderId==='default').length;$('view').innerHTML=`<div class="folder-heading"><div><strong>내 폴더</strong><p class="hint">폴더를 눌러 열고, ··· 메뉴에서 관리하세요.</p></div><button class="action primary compact" id="newFolder">＋ 새 폴더</button></div><div class="folder-list"><div class="folder-card"><button class="folder-main" data-openfolder="default"><span class="folder-glyph">▦</span><span class="folder-info"><strong>기본 폴더</strong><small>노트 ${allCount}개 · 최상위</small></span><span class="folder-chevron">›</span></button><button class="folder-more" data-child="default" aria-label="기본 폴더에 하위 폴더 만들기">＋</button></div>${rows.join('')||'<p class="hint folder-empty">아직 추가한 폴더가 없어요. 새 폴더를 만들어 보세요.</p>'}</div>`;$('newFolder').onclick=()=>addFolder('default');document.querySelectorAll('[data-child]').forEach(b=>b.onclick=()=>addFolder(b.dataset.child));document.querySelectorAll('[data-openfolder]').forEach(b=>b.onclick=()=>{tab='all';filter=b.dataset.openfolder;render()});document.querySelectorAll('[data-folderactions]').forEach(b=>b.onclick=()=>folderActions(b.dataset.folderactions))}
-function chooseFolderColor(fid){let f=state.folders.find(x=>x.id===fid);if(!f)return;let colors=['#e6a648','#e1646a','#5e8bdc','#43a58c','#9877d4','#667688','#e78b4d','#da72ae'];showModal('폴더 색상 · '+escapeHtml(f.name),`<p class="hint">폴더를 구분할 색상을 선택하세요.</p><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">${colors.map(c=>`<button class="action" data-foldercolor="${c}" style="height:58px;background:${c};border:3px solid ${f.color===c?'var(--ink)':'transparent'}" aria-label="${c} 선택"></button>`).join('')}</div>`);document.querySelectorAll('[data-foldercolor]').forEach(b=>b.onclick=async()=>{f.color=b.dataset.foldercolor;await save();closeModal();render();toast('폴더 색상을 변경했어요')})}
-function openCreateMenu(){showModal('무엇을 만들까요?',`<p class="hint">원하는 항목을 선택해 주세요. 폴더로 정리하거나 새로운 노트를 바로 작성할 수 있어요.</p><button class="choicebtn" id="choiceFolder"><span class="choiceicon">▦</span><span><strong>새 폴더 만들기</strong><small>노트를 주제별로 묶어 정리해요</small></span></button><button class="choicebtn" id="choiceNote"><span class="choiceicon">✎</span><span><strong>새 노트 만들기</strong><small>글을 작성하고 자동으로 저장해요</small></span></button>`);$('choiceFolder').onclick=()=>{closeModal();addFolder(filter!=='all'?filter:'default')};$('choiceNote').onclick=()=>{closeModal();newNote()}}
-function showReleaseNotes(){showModal('버전별 업데이트 내역',`<p class="hint">모아노트 <strong>v${APP_VERSION}</strong> · 업데이트해도 기존 로컬 기록을 유지하도록 설계했어요. 단, 같은 사이트 주소와 브라우저 저장 공간을 사용해야 해요.</p><div class="release"><h4>v1.7.0 <span class="pill" style="font-size:11px">최신</span></h4><ul><li>홈 화면에 앱으로 설치해 전체 화면으로 사용</li><li>오프라인에서도 앱을 열고 노트 작성·저장</li><li>전용 앱 아이콘과 테마 컬러 적용</li><li>서비스 워커로 앱 셸 캐시 및 새 버전 안내</li></ul></div><div class="release"><h4>v1.6.3</h4><ul><li>폴더 안에서 상단 뒤로가기 버튼 추가</li><li>하위 폴더에서 이전 단계로 이동</li></ul></div><div class="release"><h4>v1.6.2</h4><ul><li>홈의 중복 노트 목록 제거, 폴더 중심 화면으로 정리</li><li>폴더에 들어갔을 때만 노트 목록과 다중 선택·정렬 표시</li><li>폴더 목록으로 돌아가는 버튼 추가</li></ul></div><div class="release"><h4>v1.6.1</h4><ul><li>전체 노트의 큰 안내 카드를 제거하고 화면 여백 정리</li><li>폴더를 간결한 목록으로 표시하고 노트 카드를 한 줄씩 배치</li><li>검색·폴더·노트 순서로 메인 화면 통일</li></ul></div><div class="release"><h4>v1.6.0</h4><ul><li>하단 메뉴에서 폴더 탭 제거</li><li>전체 노트 화면에 검색 + 폴더 관리 + 노트 목록 통합</li><li>폴더를 홈에서 바로 열고 관리하는 구조로 단순화</li></ul></div><div class="release"><h4>v1.5.1</h4><ul><li>폴더 관리 화면 모바일 UI 개선</li><li>세로로 잘리는 버튼을 관리 메뉴(···)로 통합</li><li>하위 폴더 깊이에 맞춘 정돈된 목록 표시</li></ul></div><div class="release"><h4>v1.5.0</h4><ul><li>여러 노트 선택 후 한꺼번에 폴더 이동·즐겨찾기·휴지통</li><li>폴더별 색상 지정 및 노트 목록에서 색상 표시</li><li>중요한 노트 상단 고정 기능</li><li>도움말과 업데이트 내역 개선</li></ul></div><div class="release"><h4>v1.4.0</h4><ul><li>폴더 안에 하위 폴더 생성</li><li>노트를 원하는 폴더로 이동</li><li>폴더를 다른 폴더 아래로 이동</li><li>순환 이동 방지와 폴더 삭제 시 자식 항목 보존</li></ul></div><div class="release"><h4>v1.3.0</h4><ul><li>실수로 삭제한 노트를 복구할 수 있는 휴지통</li><li>최근 수정·오래된 순·제목 순 정렬</li><li>노트 공유 시 최신 입력 내용 반영</li><li>모바일 메뉴 전환 안정성 및 사용법 안내 보강</li></ul></div><div class="release"><h4>v1.2.0</h4><ul><li>노트 공유 메뉴 개선: 여러 장 PNG, 긴 이미지, PDF, 텍스트</li><li>설정에 단계별 도움말과 FAQ 추가</li><li>최초 실행 안내를 1회만 표시하고 버전 업데이트와 분리</li></ul></div><div class="release"><h4>v1.1.0</h4><ul><li>추가 버튼을 폴더 / 노트 선택 메뉴로 변경</li><li>버전별 업데이트 내역 화면 추가</li><li>설정에서 언제든 업데이트 내역 확인 가능</li><li>기존 IndexedDB 저장 구조 유지</li></ul></div><div class="release"><h4>v1.0.0 · 첫 출시</h4><ul><li>로컬 자동 저장 및 노트 작성·수정·삭제</li><li>폴더 관리, 검색, 즐겨찾기, 테마</li><li>JSON 백업 및 복원</li><li>PNG, 텍스트, PDF/인쇄 공유</li><li>모바일 화면과 고정 하단 메뉴</li></ul></div><button class="action primary" id="releaseClose" style="width:100%;margin-top:18px">확인</button>`);$('releaseClose').onclick=closeModal}
-function showHelp(){showModal('모아노트 도움말',`<div class="release"><h4>① 노트와 폴더 만들기</h4><p class="hint">홈 상단의 + 만들기 버튼을 누른 뒤 <b>새 노트</b>나 <b>새 폴더</b>를 선택하세요. 노트는 입력할 때 자동 저장됩니다.</p></div><div class="release"><h4>② 폴더 관리 / 즐겨찾기</h4><p class="hint">노트 편집 화면의 폴더 버튼으로 이동할 폴더를 지정하세요. 홈의 전체 노트 화면에서 폴더 목록을 바로 보고, ＋ 또는 ··· 메뉴로 하위 폴더 생성·이동·이름 수정·색상 변경을 할 수 있어요. 별 버튼으로 즐겨찾기를 표시합니다.</p></div><div class="release"><h4>③ 노트 공유 방법</h4><p class="hint">공유할 노트를 연 뒤 하단의 <b>↗ 공유</b>를 누르세요. 기본은 <b>여러 장 PNG</b>입니다. 긴 PNG, PDF 저장/인쇄, 전체 텍스트 공유도 선택할 수 있습니다. 기기마다 공유 시트 지원 여부는 달라요.</p></div><div class="release"><h4>④ 여러 노트 관리 · 폴더 색상 · 상단 고정</h4><p class="hint">폴더를 연 뒤 <b>여러 개 선택</b>을 누르고 노트를 선택하면 한꺼번에 이동·즐겨찾기·휴지통으로 보낼 수 있어요. 홈 화면의 폴더 목록에서 ··· 메뉴를 눌러 폴더 색상을 설정하세요. 노트 편집의 ··· 메뉴에서 상단 고정을 사용할 수 있습니다.</p></div><div class="release"><h4>⑤ 휴지통과 정렬</h4><p class="hint">노트에서 ··· → 휴지통으로 이동을 누르면 실수로 삭제한 노트를 설정 → 휴지통에서 복원할 수 있습니다. 폴더를 열면 최신·오래된·제목 순으로 정렬할 수 있어요.</p></div><div class="release"><h4>⑥ 백업과 복원</h4><p class="hint"><b>설정 → JSON 백업</b>으로 파일을 내려받으세요. 다른 기기에서는 <b>백업 복원</b>을 사용합니다. 복원하면 기존 노트를 대체하니 먼저 백업하세요.</p></div><div class="release"><h4>⑦ 자주 묻는 질문</h4><p class="hint"><b>Q. 업데이트하면 기록이 지워지나요?</b><br>같은 주소·브라우저·저장 공간을 유지하면 일반적으로 기록이 유지됩니다. 주소 변경이나 브라우저 데이터 삭제 시 사라질 수 있으니 백업하세요.<br><br><b>Q. 첫 시작 안내가 매번 뜨나요?</b><br>아니요. 시작하기를 한 번 누르면 앱 버전이 바뀌어도 안내를 다시 표시하지 않습니다. 사이트 저장 공간이 삭제되거나 다른 주소·브라우저에서 열면 다시 표시될 수 있어요.<br><br><b>Q. 공유할 때 이미지가 한 장만 전송돼요.</b><br>일부 앱과 브라우저는 여러 장 공유에 제약이 있습니다. 그런 경우 PNG 저장 후 사진 앱에서 선택하거나 PDF/긴 이미지 방식을 이용해 주세요.</p></div><button class="action primary" id="helpClose" style="width:100%">닫기</button>`);$('helpClose').onclick=closeModal}
-async function addFolder(parentId=filter!=='all'?filter:'default'){if(!state.folders.some(f=>f.id===parentId))parentId='default';let v=prompt('새 폴더 이름');if(!v?.trim())return;state.folders.push({id:id(),name:v.trim().slice(0,35),parentId});await save();render();toast('폴더 생성 완료')}
-function renderSettings(){$('view').innerHTML=`<div class="panel"><strong>데이터 보관</strong><p class="hint">노트는 이 브라우저의 IndexedDB에 저장됩니다. 서버로 전송하지 않습니다. 브라우저 데이터 삭제, 기기 변경 등에 대비해 JSON 백업을 보관하세요.</p><div class="row"><button class="action primary" id="backup">↓ JSON 백업</button><button class="action" id="restore">↑ 백업 복원</button></div></div><div class="panel"><strong>화면 테마</strong><p class="hint">선택 즉시 적용됩니다.</p><select class="field" id="theme"><option value="system">기기 설정에 맞춤</option><option value="light">라이트</option><option value="dark">다크</option></select></div><div class="panel"><div class="row"><div><strong>업데이트 내역</strong><p class="hint">현재 버전 v${APP_VERSION}<br>버전별 개선 사항을 확인할 수 있어요.</p></div><button class="action primary" id="releaseNotes">내역 보기</button></div></div><div class="panel"><div class="row"><div><strong>도움말 · 사용 방법</strong><p class="hint">노트 작성, 공유, 백업, 최초 안내에 대해 알아보세요.</p></div><button class="action primary" id="helpButton">도움말</button></div></div><div class="panel"><div class="row"><div><strong>휴지통</strong><p class="hint">삭제한 노트를 복원하거나 영구 삭제할 수 있어요.</p></div><button class="action" id="openTrash">휴지통 (${state.notes.filter(n=>n.deletedAt).length})</button></div></div><div class="panel"><strong>앱 정보</strong><p class="hint">오프라인 단일 HTML · 로컬 자동 저장 · 폴더 · 검색 · 즐겨찾기 · PNG/텍스트 공유 · 인쇄/PDF</p><div class="row"><span class="hint">노트 ${state.notes.length}개 / 폴더 ${state.folders.length}개</span><button class="action danger" id="reset">전체 초기화</button></div></div>`;$('theme').value=state.theme;$('theme').onchange=async e=>{state.theme=e.target.value;applyTheme();await save()};$('openTrash').onclick=showTrash;$('releaseNotes').onclick=showReleaseNotes;$('helpButton').onclick=showHelp;$('backup').onclick=backup;$('restore').onclick=()=>$('importFile').click();$('reset').onclick=async()=>{if(confirm('모든 노트와 폴더를 영구 삭제할까요? 복구할 수 없습니다.')&&confirm('최종 확인: 정말 모두 삭제하시겠습니까?')){state.notes=[];state.folders=[{id:'default',name:'기본 폴더'}];await save();render();toast('초기화 완료')}}}
-function showTrash(){let deleted=state.notes.filter(n=>n.deletedAt).sort((a,b)=>b.deletedAt-a.deletedAt);showModal('휴지통',`<p class="hint">삭제한 기록은 자동으로 영구 삭제되지 않습니다. 필요한 노트는 복원하세요.</p>${deleted.map(n=>`<div class="panel"><strong>${escapeHtml(n.title||'제목 없음')}</strong><p class="hint">삭제일 ${fmt(n.deletedAt)}</p><div class="row"><button class="action primary" data-undelete="${escapeHtml(n.id)}">복원</button><button class="action danger" data-erase="${escapeHtml(n.id)}">영구 삭제</button></div></div>`).join('')||'<div class="empty">휴지통이 비어 있어요.</div>'}`);document.querySelectorAll('[data-undelete]').forEach(b=>b.onclick=async()=>{let n=state.notes.find(n=>n.id===b.dataset.undelete);if(!n)return;delete n.deletedAt;await save();showTrash();toast('노트 복원 완료')});document.querySelectorAll('[data-erase]').forEach(b=>b.onclick=async()=>{if(!confirm('영구 삭제하면 복구할 수 없습니다. 계속할까요?'))return;state.notes=state.notes.filter(n=>n.id!==b.dataset.erase);await save();showTrash();toast('영구 삭제 완료')})}
-function newNote(){let n={id:id(),title:'',body:'',folderId:filter!=='all'?filter:'default',favorite:false,created:Date.now(),updated:Date.now()};state.notes.unshift(n);save();openEditor(n.id)}
-function openEditor(nid){editing=state.notes.find(n=>n.id===nid);if(!editing)return;$('noteTitle').value=editing.title;$('noteBody').value=editing.body;$('saveStatus').textContent='✓ 저장됨';$('editedAt').textContent='마지막 수정 '+fmt(editing.updated);$('favoriteBtn').textContent=editing.favorite?'★ 즐겨찾기':'☆ 즐겨찾기';$('editor').classList.add('open');$('editor').scrollTop=0}
-function flushEditor(){if(!editing)return;editing.title=$('noteTitle').value;editing.body=$('noteBody').value;clearTimeout(saveTimer);save();editing=null}
-$('noteTitle').oninput=$('noteBody').oninput=()=>{if(!editing)return;editing.title=$('noteTitle').value;editing.body=$('noteBody').value;editing.updated=Date.now();scheduleSave()};$('backBtn').onclick=()=>{flushEditor();$('editor').classList.remove('open');render()};$('favoriteBtn').onclick=()=>{if(!editing)return;editing.favorite=!editing.favorite;$('favoriteBtn').textContent=editing.favorite?'★ 즐겨찾기':'☆ 즐겨찾기';save();toast(editing.favorite?'즐겨찾기에 추가':'즐겨찾기 해제')};$('folderBtn').onclick=()=>{if(!editing)return;editing.title=$('noteTitle').value;editing.body=$('noteBody').value;folderPicker('노트 이동',async target=>{editing.folderId=target;editing.updated=Date.now();await save();toast('노트 이동 완료')})};
-$('moreBtn').onclick=()=>{showModal('노트 관리',`<button class="action" id="pinNote">📌 ${editing.pinned?'상단 고정 해제':'상단 고정'}</button><button class="action" id="duplicate">⧉ 복제하기</button><button class="action danger" id="delete">휴지통으로 이동</button><p class="hint">설정 → 휴지통에서 나중에 복원할 수 있어요.</p>`);$('pinNote').onclick=async()=>{editing.pinned=!editing.pinned;await save();closeModal();toast(editing.pinned?'상단에 고정했어요':'고정을 해제했어요')};$('duplicate').onclick=async()=>{let n={...editing,id:id(),title:(editing.title||'제목 없음')+' (복사)',created:Date.now(),updated:Date.now()};state.notes.unshift(n);await save();closeModal();flushEditor();openEditor(n.id);toast('노트 복제 완료')};$('delete').onclick=async()=>{if(!confirm('이 노트를 삭제할까요?'))return;editing.deletedAt=Date.now();editing=null;await save();closeModal();$('editor').classList.remove('open');render();toast('휴지통으로 이동했어요')}};
-function showModal(t,html){$('modalTitle').textContent=t;$('modalContent').innerHTML=html;$('modal').classList.add('show')}function closeModal(){$('modal').classList.remove('show')}$('closeModal').onclick=closeModal;$('modal').onclick=e=>{if(e.target===$('modal'))closeModal()};
-function download(blob,name){let u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
-function backup(){download(new Blob([JSON.stringify({app:'moanote',version:1,exported:new Date().toISOString(),data:state},null,2)],{type:'application/json'}),'moanote-backup-'+new Date().toISOString().slice(0,10)+'.json');toast('백업 파일 저장 완료')}
-$('importFile').onchange=async e=>{let f=e.target.files?.[0];if(!f)return;try{let j=JSON.parse(await f.text());if(j.app!=='moanote'||!Array.isArray(j.data?.notes)||!Array.isArray(j.data?.folders))throw Error('잘못된 형식');if(!confirm(`노트 ${j.data.notes.length}개를 복원할까요? 기존 노트는 대체됩니다.`))return;state={...j.data,notes:j.data.notes,folders:j.data.folders,theme:j.data.theme||'system'};await save();applyTheme();render();toast('복원 완료')}catch(err){alert('복원에 실패했습니다. 모아노트 JSON 백업인지 확인하세요.')}finally{e.target.value=''}};
-// Wrapped canvas cards: export a sequence of full-content PNG pages without content clipping.
-function makePages(n){let canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');if(!ctx)throw Error('Canvas not available');const W=1000,H=1414,margin=78,textW=W-margin*2;canvas.width=W;canvas.height=H;let lines=[],font='32px sans-serif';ctx.font=font;let paragraphs=(n.body||' ').replace(/\t/g,'    ').split('\n');for(let paragraph of paragraphs){if(!paragraph){lines.push('');continue}let line='';for(let ch of paragraph){if(ctx.measureText(line+ch).width>textW&&line){lines.push(line);line=ch}else line+=ch}lines.push(line)}let per=29,pages=[];for(let start=0;start<lines.length||start===0;start+=per){ctx.fillStyle='#ffffff';ctx.fillRect(0,0,W,H);ctx.fillStyle='#5966dd';ctx.fillRect(margin,72,72,7);ctx.fillStyle='#1b2840';ctx.font='bold 47px sans-serif';let title=n.title||'제목 없음';while(ctx.measureText(title).width>textW&&title.length>1)title=title.slice(0,-2)+'…';ctx.fillText(title,margin,160);ctx.fillStyle='#728099';ctx.font='24px sans-serif';ctx.fillText('모아노트  ·  '+new Date(n.updated).toLocaleDateString('ko-KR'),margin,207);ctx.strokeStyle='#e7eaf0';ctx.beginPath();ctx.moveTo(margin,242);ctx.lineTo(W-margin,242);ctx.stroke();ctx.font=font;ctx.fillStyle='#263247';lines.slice(start,start+per).forEach((line,i)=>ctx.fillText(line,margin,300+i*35));ctx.fillStyle='#a0a9ba';ctx.font='22px sans-serif';ctx.fillText(`${Math.floor(start/per)+1} / ${Math.max(1,Math.ceil(lines.length/per))}`,W-165,H-64);pages.push(canvas.toDataURL('image/png'))}return pages}
-async function shareText(n){let txt=(n.title||'제목 없음')+'\n\n'+n.body;if(navigator.share){try{await navigator.share({title:n.title||'모아노트',text:txt});return}catch(e){if(e.name==='AbortError')return}}try{await navigator.clipboard.writeText(txt);toast('전체 텍스트 복사 완료')}catch(e){let t=document.createElement('textarea');t.value=txt;t.style.position='fixed';document.body.append(t);t.select();document.execCommand('copy');t.remove();toast('전체 텍스트 복사 완료')}}
-async function shareImages(n){let imgs=makePages(n);let files=await Promise.all(imgs.map(async (s,i)=>new File([await(await fetch(s)).blob()],`moanote-${i+1}.png`,{type:'image/png'})));if(navigator.canShare?.({files})&&navigator.share){try{await navigator.share({files,title:n.title||'모아노트'});return}catch(e){if(e.name==='AbortError')return}}imgs.forEach((s,i)=>{let a=document.createElement('a');a.href=s;a.download=`moanote-${i+1}.png`;document.body.append(a);a.click();a.remove()});toast(`PNG ${imgs.length}장 저장 완료`)}
-function shareLong(n){let imgs=makePages(n);if(imgs.length===1){downloadData(imgs[0],'moanote-long.png');return}let first=document.createElement('img');first.onload=()=>{let c=document.createElement('canvas');c.width=first.naturalWidth;c.height=first.naturalHeight*imgs.length;if(c.height>32000){toast('너무 길어서 여러 장 PNG를 이용해 주세요');return}let ctx=c.getContext('2d'),loaded=0;imgs.forEach((s,i)=>{let im=new Image();im.onload=()=>{ctx.drawImage(im,0,i*first.naturalHeight);if(++loaded===imgs.length)downloadData(c.toDataURL('image/png'),'moanote-long.png')};im.src=s})};first.src=imgs[0]}
-function downloadData(s,name){let a=document.createElement('a');a.href=s;a.download=name;document.body.append(a);a.click();a.remove();toast('이미지 저장 완료')}
-function printNote(n){let frame=document.createElement('iframe');frame.style.cssText='position:fixed;left:-9999px;width:1px;height:1px';document.body.append(frame);let d=frame.contentDocument;d.open();d.write('<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>노트 PDF</title><style>body{font:16px/1.8 sans-serif;padding:30px;color:#1a2538}h1{font-size:26px}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}@page{margin:18mm}</style></head><body><h1>'+escapeHtml(n.title||'제목 없음')+'</h1><pre>'+escapeHtml(n.body)+'</pre></body></html>');d.close();setTimeout(()=>{frame.contentWindow.focus();frame.contentWindow.print();setTimeout(()=>frame.remove(),1500)},250)}
-$('shareBtn').onclick=()=>{if(!editing)return;let n={...editing,title:$('noteTitle').value,body:$('noteBody').value,updated:Date.now()};showModal('노트 공유',`<p class="hint">공유할 방식을 선택하세요. 기본 설정은 여러 장 PNG입니다. 기기가 지원하면 공유 메뉴가 열리고, 미지원 시 이미지 파일로 저장됩니다.</p><div style="display:grid;gap:8px"><button class="action primary" id="multiPng">▧ 여러 장 PNG (기본)</button><button class="action" id="longPng">▤ 긴 이미지 한 장</button><button class="action" id="pdfPrint">▤ PDF 저장 / 인쇄</button><button class="action" id="copyText">⧉ 전체 텍스트 복사 / 공유</button></div>`);$('multiPng').onclick=async()=>{closeModal();try{await shareImages(n)}catch(e){alert('이미지 공유 실패: '+e.message)}};$('longPng').onclick=()=>{closeModal();try{shareLong(n)}catch(e){alert(e.message)}};$('pdfPrint').onclick=()=>{closeModal();printNote(n)};$('copyText').onclick=()=>{closeModal();shareText(n)}};
-function goBackFolder(){if(tab!=='all'||filter==='all')return;let current=state.folders.find(f=>f.id===filter);filter=current?.parentId&&current.parentId!=='default'?current.parentId:'all';search='';multiMode=false;selectedNotes.clear();render()}$('folderBack').onclick=goBackFolder;$('fab').onclick=$('topAction').onclick=openCreateMenu;document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>selectTab(b.dataset.tab));document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key==='s'){e.preventDefault();if(editing){flushEditor();$('editor').classList.remove('open');render()}else backup()}if(e.key==='Escape'&&$('modal').classList.contains('show'))closeModal()});document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});document.addEventListener('dblclick',e=>{if(!['INPUT','TEXTAREA'].includes(e.target.tagName))e.preventDefault()});
-(async()=>{try{db=await openDB();let saved=await readDB();if(saved?.notes&&saved?.folders)state=saved;applyTheme();render();let welcomed=false;try{welcomed=localStorage.getItem('moanote-welcome-v1')==='1'}catch(e){welcomed=true}if(!welcomed){showModal('모아노트에 오신 것을 환영해요',`<p class="hint">모든 기록은 현재 기기의 브라우저에 보관됩니다. 노트는 자동 저장되고, <b>설정 → JSON 백업</b>으로 다른 기기로 옮길 수 있어요.</p><button class="action primary" id="welcomeOk">시작하기</button>`);$('welcomeOk').onclick=()=>{try{localStorage.setItem('moanote-welcome-v1','1')}catch(e){console.warn('환경 설정 저장 제한',e)}closeModal()}}}catch(e){console.error(e);$('view').innerHTML='<div class="empty"><strong>로컬 저장소 연결 실패</strong>일반 브라우저에서 열어 주세요. 사생활 보호 모드나 제한된 미리보기에서는 저장이 차단될 수 있습니다.</div>';toast('로컬 저장소 확인 필요')}})();
-/* v1.7.0: PWA 서비스 워커 등록 · 오프라인 실행 */
-if('serviceWorker' in navigator){
-  let hadController=!!navigator.serviceWorker.controller;
-  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadController)toast('새 버전이 준비됐어요. 앱을 다시 열면 적용됩니다.')});
-  addEventListener('load',async()=>{try{let reg=await navigator.serviceWorker.register('sw.js',{scope:'./',updateViaCache:'none'});if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});let check=()=>{if(document.visibilityState==='visible')reg.update().catch(()=>{})};document.addEventListener('visibilitychange',check);setInterval(check,30*60*1000)}catch(e){console.warn('서비스 워커 등록 실패',e)}})
+function readDB() {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE, 'readonly');
+    const req = tx.objectStore(STORE).get('app');
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
 }
+function saveState() {
+  if (!db) return Promise.resolve();
+  clearTimeout(saveTimer); saveTimer = 0;
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE, 'readwrite');
+    tx.objectStore(STORE).put(state, 'app');
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => { reject(tx.error); toast('저장하지 못했어요 · 설정에서 백업하세요'); };
+  });
+}
+function scheduleSave() {
+  if (!editing) return;
+  setStatus('저장 중…');
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    saveState().then(() => { if (editing) setStatus('저장됨'); });
+  }, 400);
+}
+
+/* ---------- 데이터 도우미 ---------- */
+const activeNotes = () => state.notes.filter(n => !n.deletedAt);
+const byId = id => state.notes.find(n => n.id === id);
+const folderOf = id => state.folders.find(f => f.id === id) || state.folders[0];
+const folderName = id => (folderOf(id) || {}).name || '기본 폴더';
+const childrenOf = pid => state.folders.filter(f => f.id !== 'default' && (f.parentId || 'default') === pid);
+const safeColor = c => /^#[0-9a-fA-F]{6}$/.test(c || '') ? c : '#b39972';
+
+function folderPath(fid) {
+  const parts = []; let cur = fid, guard = 0;
+  while (cur && cur !== 'default' && guard++ < 30) {
+    const f = folderOf(cur); if (!f || f.id === 'default') break;
+    parts.unshift(f.name); cur = f.parentId || 'default';
+  }
+  return ['기본 폴더', ...parts];
+}
+function descendants(fid) {
+  const out = new Set(); const walk = x => childrenOf(x).forEach(f => { if (!out.has(f.id)) { out.add(f.id); walk(f.id); } });
+  walk(fid); return out;
+}
+function tagsOf(n) {
+  const text = (n.title || '') + ' ' + (n.body || '');
+  const out = new Set(); const re = /(^|[\s(])#([\p{L}\p{N}_-]{1,24})/gu;
+  let m;
+  while ((m = re.exec(text))) { if (!/^\d+$/.test(m[2])) out.add(m[2]); }
+  return [...out];
+}
+function allTags() {
+  const map = new Map();
+  activeNotes().forEach(n => tagsOf(n).forEach(t => map.set(t, (map.get(t) || 0) + 1)));
+  return [...map.entries()].map(([name, count]) => ({ name, count }))
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'ko'));
+}
+function todoStats(n) {
+  let total = 0, done = 0;
+  String(n.body || '').split('\n').forEach(l => {
+    const m = l.match(/^\s*[-*]\s+\[([ xX])\]/);
+    if (m) { total++; if (m[1].trim().toLowerCase() === 'x') done++; }
+  });
+  return { total, done };
+}
+function plainLine(line) {
+  return String(line)
+    .replace(/^\s{0,3}#{1,6}\s+/, '')
+    .replace(/^\s*>\s?/, '')
+    .replace(/^\s*[-*]\s+\[([xX ])\]\s?/, (m, d) => d.trim().toLowerCase() === 'x' ? '☑ ' : '☐ ')
+    .replace(/^\s*[-*]\s+/, '· ')
+    .replace(/\*\*|~~|`/g, '')
+    .replace(/\*/g, '');
+}
+function noteTitle(n) {
+  const t = (n.title || '').trim();
+  if (t) return t;
+  const first = String(n.body || '').split('\n').map(plainLine).find(l => l.trim());
+  return first ? first.trim().slice(0, 80) : '제목 없음';
+}
+function snippetOf(n) {
+  const lines = String(n.body || '').split('\n').map(plainLine).filter(l => l.trim());
+  if (!(n.title || '').trim() && lines.length) lines.shift();
+  return lines.join(' · ').trim();
+}
+function fmtDate(ts) {
+  const d = new Date(Number(ts) || Date.now()), now = new Date();
+  if (d.toDateString() === now.toDateString()) return d.toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', hour12: false });
+  const y = new Date(now); y.setDate(now.getDate() - 1);
+  if (d.toDateString() === y.toDateString()) return '어제';
+  if (d.getFullYear() === now.getFullYear()) return (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
+  return d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate() + '.';
+}
+function fmtFull(ts) {
+  const d = new Date(Number(ts) || Date.now());
+  return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + d.toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', hour12: false });
+}
+function sortNotes(list) {
+  const cmp = state.sort === 'title'
+    ? (a, b) => noteTitle(a).localeCompare(noteTitle(b), 'ko')
+    : state.sort === 'oldest'
+      ? (a, b) => (a.updated || 0) - (b.updated || 0)
+      : state.sort === 'created'
+        ? (a, b) => (b.created || 0) - (a.created || 0)
+        : (a, b) => (b.updated || 0) - (a.updated || 0);
+  return list.slice().sort((a, b) => ((b.pinned ? 1 : 0) - (a.pinned ? 1 : 0)) || cmp(a, b) || noteTitle(a).localeCompare(noteTitle(b), 'ko'));
+}
+function matchNote(n, q) {
+  const t = q.trim().toLowerCase();
+  if (!t) return true;
+  const hay = (n.title + '\n' + n.body).toLowerCase();
+  if (t.startsWith('#')) return tagsOf(n).some(x => ('#' + x).toLowerCase().startsWith(t)) || hay.includes(t);
+  return t.split(/\s+/).every(w => hay.includes(w));
+}
+function hl(text, q) {
+  const out = esc(text);
+  const t = (q || '').trim();
+  if (!t) return out;
+  const words = t.split(/\s+/).filter(w => w.length > 1 || /^[\p{L}\p{N}]/u.test(w)).map(escapeRe).filter(Boolean);
+  if (!words.length) return out;
+  try { return out.replace(new RegExp('(' + words.join('|') + ')', 'gi'), '<mark>$1</mark>'); } catch (e) { return out; }
+}
+
+/* ---------- 테마 · 글자 ---------- */
+function isDark() {
+  return state.theme === 'dark' || (state.theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+}
+function applyTheme() {
+  const dark = isDark();
+  document.body.classList.toggle('dark', dark);
+  document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+  const meta = $('themeColor'); if (meta) meta.setAttribute('content', dark ? THEME_COLOR.dark : THEME_COLOR.light);
+}
+function applyFont() {
+  document.documentElement.style.setProperty('--fs', String(FONT_SCALE[state.fontSize] || 1));
+}
+
+/* ---------- 토스트 ---------- */
+function toast(msg) {
+  const el = $('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+/* ---------- 시트 ---------- */
+function openSheet(title, html) {
+  $('sheetTitle').textContent = title;
+  $('sheetBody').innerHTML = html;
+  $('sheetBody').scrollTop = 0;
+  $('sheet').classList.add('open');
+  $('sheet').setAttribute('aria-hidden', 'false');
+  $('scrim').classList.add('open');
+}
+function closeSheet() {
+  const finish = sheetResolve; sheetResolve = null;
+  $('sheet').classList.remove('open');
+  $('sheet').setAttribute('aria-hidden', 'true');
+  $('scrim').classList.remove('open');
+  if (finish) finish(false);
+}
+function askConfirm(title, message, okLabel, danger) {
+  return new Promise(resolve => {
+    let done = false;
+    const finish = v => { if (done) return; done = true; sheetResolve = null; closeSheet(); resolve(v); };
+    openSheet(title, '<p class="sheet-text">' + esc(message) + '</p><div class="sheet-actions">' +
+      '<button class="btn" id="cfNo">취소</button>' +
+      '<button class="btn ' + (danger ? 'danger' : 'primary') + '" id="cfYes">' + esc(okLabel || '확인') + '</button></div>');
+    $('cfNo').onclick = () => finish(false);
+    $('cfYes').onclick = () => finish(true);
+    sheetResolve = v => { if (!done) { done = true; resolve(false); } };
+  });
+}
+function askText(title, placeholder, value, okLabel) {
+  return new Promise(resolve => {
+    let done = false;
+    const finish = v => { if (done) return; done = true; sheetResolve = null; closeSheet(); resolve(v); };
+    openSheet(title, '<input class="sheet-input" id="askInput" maxlength="35" placeholder="' + esc(placeholder || '') + '" value="' + esc(value || '') + '" autocomplete="off">' +
+      '<div class="sheet-actions"><button class="btn" id="askNo">취소</button><button class="btn primary" id="askYes">' + esc(okLabel || '저장') + '</button></div>');
+    const input = $('askInput');
+    const submit = () => { const v = input.value.trim(); if (v) finish(v); else input.focus(); };
+    $('askNo').onclick = () => finish(null);
+    $('askYes').onclick = submit;
+    input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); submit(); } });
+    sheetResolve = () => { if (!done) { done = true; resolve(null); } };
+    setTimeout(() => input.focus(), 60);
+  });
+}
+function chooseList(title, options, current, onPick) {
+  openSheet(title, '<div class="picklist">' + options.map(o =>
+    '<button class="pickrow" data-v="' + esc(o.value) + '"><span class="pick-label">' + esc(o.label) +
+    (o.note ? '<small>' + esc(o.note) + '</small>' : '') + '</span>' +
+    (o.value === current ? icon('check') : '') + '</button>').join('') + '</div>');
+  $('sheetBody').querySelectorAll('[data-v]').forEach(b => {
+    b.onclick = () => { const v = b.dataset.v; closeSheet(); onPick(v); };
+  });
+}
+
+/* ---------- 렌더 ---------- */
+function render() {
+  applyTheme(); applyFont();
+  const listScreen = ['list', 'all', 'favorites', 'tag', 'trash'].includes(view.name);
+  $('app').className = 'screen-' + view.name + (listScreen ? ' list-screen' : '');
+  renderAppbar(); renderSearchbar(); renderMain(); renderNav(); renderBulk(); renderFab();
+}
+function renderAppbar() {
+  const back = $('backBtn'), title = $('appTitle'), sub = $('appSub'), acts = $('appActs');
+  if (selectMode) {
+    back.hidden = false; back.textContent = '취소'; back.setAttribute('aria-label', '선택 취소');
+    title.textContent = selected.size ? selected.size + '개 선택' : '선택'; sub.textContent = '';
+    acts.innerHTML = '<button class="textbtn" id="selAll">전체</button>';
+    $('selAll').onclick = selectAll;
+    return;
+  }
+  back.hidden = navStack.length === 0;
+  back.innerHTML = back.hidden ? '' : icon('back');
+  back.setAttribute('aria-label', '뒤로');
+  const counts = { all: activeNotes().length, favorites: activeNotes().filter(n => n.favorite).length };
+  let t = '모아노트', s = '';
+  if (view.name === 'home') {
+    s = activeNotes().length ? '노트 ' + activeNotes().length + '개 · 폴더 ' + state.folders.length + '개' : '기기에만 저장되는 노트';
+  } else if (view.name === 'list') {
+    t = folderName(view.folderId);
+    const path = folderPath(view.folderId);
+    s = path.length > 2 ? path.join(' / ') : '노트 ' + activeNotes().filter(n => n.folderId === view.folderId).length + '개';
+  } else if (view.name === 'all') {
+    t = '전체 노트'; s = counts.all + '개';
+  } else if (view.name === 'favorites') {
+    t = '즐겨찾기'; s = counts.favorites + '개';
+  } else if (view.name === 'tag') {
+    t = '#' + view.tag; s = activeNotes().filter(n => tagsOf(n).includes(view.tag)).length + '개';
+  } else if (view.name === 'trash') {
+    t = '휴지통'; s = state.notes.filter(n => n.deletedAt).length + '개';
+  } else if (view.name === 'settings') {
+    t = '설정'; s = '기기에만 저장됩니다';
+  }
+  title.textContent = t; sub.textContent = s;
+  if (['list', 'all', 'favorites', 'tag'].includes(view.name)) {
+    acts.innerHTML = '<button class="icbtn" id="listMore" aria-label="목록 메뉴">' + icon('dots') + '</button>';
+    $('listMore').onclick = openListMenu;
+  } else if (view.name === 'trash') {
+    const n = state.notes.filter(x => x.deletedAt).length;
+    acts.innerHTML = n ? '<button class="textbtn" id="emptyTrash">비우기</button>' : '';
+    if (n) $('emptyTrash').onclick = emptyTrash;
+  } else {
+    acts.innerHTML = '';
+  }
+}
+function renderSearchbar() {
+  const bar = $('searchbar');
+  const ph = { home: '노트, 폴더, #태그 검색', list: '이 폴더에서 검색', all: '전체 노트에서 검색', favorites: '즐겨찾기에서 검색', tag: '이 태그에서 검색' }[view.name];
+  if (!ph || selectMode) { bar.hidden = true; bar.innerHTML = ''; return; }
+  bar.hidden = false;
+  bar.innerHTML = '<div class="search">' + icon('search') +
+    '<input id="q" type="search" enterkeyhint="search" placeholder="' + ph + '" value="' + esc(view.query) + '" aria-label="검색">' +
+    '<button class="qclear" id="qClear" aria-label="검색어 지우기" ' + (view.query ? '' : 'hidden') + '>✕</button></div>';
+  const q = $('q');
+  q.addEventListener('input', () => {
+    view.query = q.value;
+    $('qClear').hidden = !q.value;
+    renderMain();
+  });
+  $('qClear').onclick = () => { view.query = ''; q.value = ''; $('qClear').hidden = true; renderMain(); q.focus(); };
+}
+function renderMain() {
+  const m = $('main');
+  if (view.name === 'home') { m.innerHTML = homeHTML(); bindRows(); bindHome(); }
+  else if (['list', 'all', 'favorites', 'tag'].includes(view.name)) { m.innerHTML = listHTML(); bindRows(); bindList(); }
+  else if (view.name === 'settings') { m.innerHTML = settingsHTML(); bindSettings(); }
+  else if (view.name === 'trash') { m.innerHTML = trashHTML(); bindTrash(); }
+}
+function renderNav() {
+  const tabs = [
+    { id: 'notes', label: '노트', icon: 'note' },
+    { id: 'favorites', label: '즐겨찾기', icon: 'star' },
+    { id: 'settings', label: '설정', icon: 'gear' }
+  ];
+  $('tabbar').innerHTML = tabs.map(t =>
+    '<button class="tab ' + (view.tab === t.id ? 'active' : '') + '" data-tab="' + t.id + '">' + icon(t.icon) + '<span>' + t.label + '</span></button>').join('');
+  $('tabbar').hidden = selectMode;
+}
+function renderBulk() {
+  const bar = $('bulkbar');
+  if (!selectMode) { bar.hidden = true; bar.innerHTML = ''; return; }
+  bar.hidden = false;
+  bar.innerHTML =
+    '<button data-bulk="move">' + icon('move') + '<span>이동</span></button>' +
+    '<button data-bulk="favorite">' + icon('star') + '<span>즐겨찾기</span></button>' +
+    '<button data-bulk="pin">' + icon('pin') + '<span>고정</span></button>' +
+    '<button data-bulk="trash" class="danger">' + icon('trash') + '<span>휴지통</span></button>';
+  bar.querySelectorAll('[data-bulk]').forEach(b => b.onclick = () => bulkAction(b.dataset.bulk));
+}
+function renderFab() {
+  const show = !selectMode && ['home', 'list', 'all', 'favorites', 'tag'].includes(view.name);
+  $('fab').hidden = !show;
+  $('fab').innerHTML = icon('plus');
+}
+
+/* ---------- 홈 ---------- */
+function homeHTML() {
+  const q = view.query.trim();
+  if (q) return searchHTML(q);
+  const notes = activeNotes();
+  const pins = notes.filter(n => n.pinned);
+  const recents = sortNotes(notes.filter(n => !n.pinned)).slice(0, 3);
+  const tags = allTags();
+  let h = '';
+  if (!notes.length) {
+    h += '<div class="empty"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + ICONS.note + '</svg>' +
+      '<strong>첫 노트를 만들어 보세요</strong><p>기기에만 저장되고 서버로 보내지 않아요.</p>' +
+      '<button class="btn primary" id="emptyNew">＋ 새 노트</button></div>';
+  }
+  if (pins.length) {
+    h += '<section class="sec"><div class="sec-head"><span>고정됨</span></div><div class="card">' + pins.map(n => noteRow(n)).join('') + '</div></section>';
+  }
+  h += folderSection();
+  if (recents.length) {
+    h += '<section class="sec"><div class="sec-head"><span>최근 노트</span><button class="sec-link" id="openAll">전체 보기</button></div>' +
+      '<div class="card">' + recents.map(n => noteRow(n)).join('') + '</div></section>';
+  }
+  if (tags.length) {
+    h += '<section class="sec"><div class="sec-head"><span>태그</span></div><div class="card"><div class="chips">' +
+      tags.map(t => '<button class="chip" data-tag="' + esc(t.name) + '"><span>#' + esc(t.name) + '</span><em>' + t.count + '</em></button>').join('') +
+      '</div></div></section>';
+  }
+  h += '<p class="home-foot">기록은 이 기기의 브라우저에만 저장됩니다.<br>기기를 바꾸기 전에 설정에서 백업하세요.</p>';
+  return h;
+}
+function folderSection() {
+  const root = state.folders.find(f => f.id === 'default');
+  let rows = folderRow(root || { id: 'default', name: '기본 폴더' }, 0);
+  rows += folderRows('default', 1);
+  return '<section class="sec"><div class="sec-head"><span>폴더</span><button class="sec-link" id="newFolder">＋ 새 폴더</button></div>' +
+    '<div class="card">' + rows + '</div></section>';
+}
+function folderRows(parent, depth) {
+  let out = '';
+  childrenOf(parent).forEach(f => { out += folderRow(f, depth); out += folderRows(f.id, depth + 1); });
+  return out;
+}
+function folderRow(f, depth) {
+  const count = activeNotes().filter(n => n.folderId === f.id).length;
+  const kids = childrenOf(f.id).length;
+  return '<button class="row folder-row" data-folder="' + esc(f.id) + '" style="--d:' + Math.min(depth, 4) + '">' +
+    '<span class="folder-ic" style="--c:' + safeColor(f.color) + '">' + icon('folder') + '</span>' +
+    '<span class="row-body"><span class="row-title">' + esc(f.name) + '</span>' +
+    '<span class="row-sub">노트 ' + count + '개' + (kids ? ' · 하위 ' + kids + '개' : '') + '</span></span>' +
+    '<span class="row-chev">' + icon('chev') + '</span></button>';
+}
+function searchHTML(q) {
+  const notes = activeNotes().filter(n => matchNote(n, q));
+  const folders = state.folders.filter(f => f.id !== 'default' && f.name.toLowerCase().includes(q.toLowerCase()));
+  const tags = allTags().filter(t => ('#' + t.name).toLowerCase().includes(q.toLowerCase()));
+  if (!notes.length && !folders.length && !tags.length) {
+    return '<div class="empty">' + icon('search') + '<strong>찾는 노트가 없어요</strong><p>“‘' + esc(q) + '’에 맞는 노트나 폴더가 없습니다.</p></div>';
+  }
+  let h = '';
+  if (notes.length) {
+    h += '<section class="sec"><div class="sec-head"><span>노트 ' + notes.length + '개</span></div><div class="card">' +
+      sortNotes(notes).map(n => noteRow(n, { q })).join('') + '</div></section>';
+  }
+  if (folders.length) {
+    h += '<section class="sec"><div class="sec-head"><span>폴더</span></div><div class="card">' +
+      folders.map(f => folderRow(f, 0)).join('') + '</div></section>';
+  }
+  if (tags.length) {
+    h += '<section class="sec"><div class="sec-head"><span>태그</span></div><div class="card"><div class="chips">' +
+      tags.map(t => '<button class="chip" data-tag="' + esc(t.name) + '"><span>#' + esc(t.name) + '</span><em>' + t.count + '</em></button>').join('') + '</div></div></section>';
+  }
+  return h;
+}
+
+/* ---------- 노트 행 ---------- */
+function noteRow(n, opts) {
+  const o = opts || {};
+  const q = o.q || '';
+  const title = noteTitle(n);
+  const snip = snippetOf(n);
+  const st = todoStats(n);
+  const isSel = selected.has(n.id);
+  let meta = '';
+  if (o.folder !== false) {
+    const f = folderOf(n.folderId);
+    meta += '<span class="fdot" style="--c:' + safeColor(f && f.color) + '"></span><span class="fname">' + esc(f ? f.name : '기본 폴더') + '</span><span class="mdot">·</span>';
+  }
+  meta += '<span>' + fmtDate(n.updated) + '</span>';
+  if (st.total) meta += '<span class="mdot">·</span><span>☑ ' + st.done + '/' + st.total + '</span>';
+  const flags = (n.pinned ? '<span title="고정됨">' + icon('pinFill') + '</span>' : '') + (n.favorite ? '<span title="즐겨찾기">' + icon('starFill') + '</span>' : '');
+  return '<button class="row note-row' + (isSel ? ' sel' : '') + '" data-note="' + esc(n.id) + '">' +
+    (selectMode ? '<span class="selbox' + (isSel ? ' on' : '') + '">' + (isSel ? icon('check') : '') + '</span>' : '') +
+    '<span class="row-body"><span class="row-title">' + hl(title, q) + '</span>' +
+    (snip ? '<span class="row-snip">' + hl(snip, q) + '</span>' : '') +
+    '<span class="row-meta">' + meta + '<span class="flags">' + flags + '</span></span></span></button>';
+}
+
+/* ---------- 목록 ---------- */
+function listHTML() {
+  const q = view.query.trim().toLowerCase();
+  let list = activeNotes();
+  if (view.name === 'list') list = list.filter(n => n.folderId === view.folderId);
+  if (view.name === 'favorites') list = list.filter(n => n.favorite);
+  if (view.name === 'tag') list = list.filter(n => tagsOf(n).includes(view.tag));
+  if (q) list = list.filter(n => matchNote(n, q));
+  list = sortNotes(list);
+
+  let h = '';
+  if (view.name === 'list') {
+    const kids = childrenOf(view.folderId);
+    if (kids.length) {
+      h += '<div class="chips subchips">' + kids.map(f =>
+        '<button class="chip" data-folder="' + esc(f.id) + '">' + icon('folder') + '<span>' + esc(f.name) + '</span><em>' +
+        activeNotes().filter(n => n.folderId === f.id).length + '</em></button>').join('') + '</div>';
+    }
+  }
+  if (!list.length) {
+    const msg = q ? '“‘' + esc(view.query.trim()) + '’에 맞는 노트가 없어요' :
+      view.name === 'favorites' ? '즐겨찾기한 노트가 없어요' :
+      view.name === 'tag' ? '이 태그의 노트가 없어요' : '이 폴더에 노트가 없어요';
+    const hint = q ? '다른 말로 검색해 보세요.' :
+      view.name === 'favorites' ? '노트를 길게 눌러 즐겨찾기를 추가할 수 있어요.' : '＋ 버튼으로 바로 적을 수 있어요.';
+    return h + '<div class="empty">' + icon('note') + '<strong>' + msg + '</strong><p>' + hint + '</p>' +
+      '<button class="btn primary" id="emptyNew">＋ 새 노트</button></div>';
+  }
+  const pins = list.filter(n => n.pinned), rest = list.filter(n => !n.pinned);
+  if (pins.length) {
+    h += '<div class="slabel">고정됨</div><div class="plain">' + pins.map(n => noteRow(n, { q, folder: view.name !== 'list' })).join('') + '</div>';
+  }
+  if (rest.length) {
+    if (pins.length) h += '<div class="slabel">노트</div>';
+    h += '<div class="plain">' + rest.map(n => noteRow(n, { q, folder: view.name !== 'list' })).join('') + '</div>';
+  }
+  return h + '<div style="height:8px"></div>';
+}
+
+/* ---------- 설정 ---------- */
+function settingsHTML() {
+  const trash = state.notes.filter(n => n.deletedAt).length;
+  const themeLabel = { system: '기기 설정', light: '라이트', dark: '다크' }[state.theme];
+  const fontLabel = { small: '작게', normal: '보통', large: '크게' }[state.fontSize];
+  return '' +
+    '<div class="sgroup"><div class="sgroup-title">데이터</div><div class="sgroup-card">' +
+      srow('backup', 'JSON 백업', '파일로 저장', 'download') +
+      srow('restore', '백업 복원', '', 'upload') +
+      srow('trash', '휴지통', trash ? trash + '개' : '비어 있음', 'chev') +
+    '</div><p class="sfoot">노트는 이 브라우저의 IndexedDB에만 저장됩니다. 기기를 바꾸거나 브라우저를 정리하기 전에 백업하세요.</p></div>' +
+    '<div class="sgroup"><div class="sgroup-title">화면</div><div class="sgroup-card">' +
+      srow('theme', '테마', themeLabel, 'chev') +
+      srow('font', '본문 글자 크기', fontLabel, 'chev') +
+    '</div><p class="sfoot">본문 글자 크기는 노트 목록과 편집 화면에 적용됩니다.</p></div>' +
+    '<div class="sgroup"><div class="sgroup-title">정보</div><div class="sgroup-card">' +
+      srow('releases', '업데이트 내역', 'v' + APP_VERSION, 'chev') +
+      srow('help', '도움말', '', 'chev') +
+      '<div class="srow"><span class="srow-label">모아노트</span><span class="sval">오프라인 · 로컬 저장</span></div>' +
+    '</div><p class="sfoot">노트 ' + state.notes.filter(n => !n.deletedAt).length + '개 · 폴더 ' + state.folders.length + '개</p></div>' +
+    '<div class="sgroup"><div class="sgroup-card"><button class="srow danger" data-set="reset">전체 초기화</button></div></div>';
+}
+function srow(act, label, value, kind) {
+  const tail = kind === 'chev' ? '<span class="schev">' + icon('chev') + '</span>' : (kind ? '<span class="schev">' + icon(kind) + '</span>' : '');
+  return '<button class="srow" data-set="' + act + '"><span class="srow-label">' + esc(label) + '</span>' +
+    (value ? '<span class="sval">' + esc(value) + '</span>' : '') + tail + '</button>';
+}
+
+/* ---------- 휴지통 ---------- */
+function trashHTML() {
+  const list = state.notes.filter(n => n.deletedAt).sort((a, b) => b.deletedAt - a.deletedAt);
+  if (!list.length) return '<div class="empty">' + icon('trash') + '<strong>휴지통이 비어 있어요</strong><p>삭제한 노트는 여기에서 복원할 수 있어요.</p></div>';
+  return '<div class="slabel">삭제한 노트 ' + list.length + '개</div><div class="plain">' +
+    list.map(n => '<button class="row" data-trash="' + esc(n.id) + '"><span class="row-body"><span class="row-title">' +
+      esc(noteTitle(n)) + '</span><span class="row-meta"><span>' + fmtDate(n.deletedAt) + ' 삭제</span>' +
+      (snippetOf(n) ? '<span class="mdot">·</span><span class="fname">' + esc(snippetOf(n)) + '</span>' : '') +
+      '</span></span></button>').join('') + '</div><p class="sfoot" style="padding:10px 20px">노트를 누르면 복원하거나 영구 삭제할 수 있어요.</p>';
+}
+
+/* ---------- 바인딩 ---------- */
+function bindRows() {
+  const m = $('main');
+  m.querySelectorAll('[data-note]').forEach(el => {
+    bindPress(el, () => { if (selectMode) toggleSelect(el.dataset.note); else openEditor(el.dataset.note); },
+      () => noteActions(el.dataset.note));
+  });
+  m.querySelectorAll('[data-folder]').forEach(el => {
+    bindPress(el, () => openFolder(el.dataset.folder), () => folderActions(el.dataset.folder));
+  });
+  m.querySelectorAll('[data-tag]').forEach(el => {
+    el.onclick = () => openTag(el.dataset.tag);
+  });
+}
+function bindHome() {
+  const nf = $('newFolder'); if (nf) nf.onclick = () => createFolder('default');
+  const all = $('openAll'); if (all) all.onclick = () => go({ name: 'all', tab: 'notes' });
+  const en = $('emptyNew'); if (en) en.onclick = newNote;
+}
+function bindList() {
+  const en = $('emptyNew'); if (en) en.onclick = newNote;
+}
+function bindSettings() {
+  $('main').querySelectorAll('[data-set]').forEach(el => el.onclick = () => settingsAction(el.dataset.set));
+}
+function bindTrash() {
+  $('main').querySelectorAll('[data-trash]').forEach(el => el.onclick = () => trashActions(el.dataset.trash));
+}
+function bindPress(el, onTap, onLong) {
+  let timer = null, sx = 0, sy = 0, moved = false, longFired = false;
+  el.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    sx = e.clientX; sy = e.clientY; moved = false; longFired = false;
+    timer = setTimeout(() => { timer = null; longFired = true; onLong(); }, 480);
+  });
+  el.addEventListener('pointermove', e => {
+    if (!timer) return;
+    if (Math.abs(e.clientX - sx) > 9 || Math.abs(e.clientY - sy) > 9) { clearTimeout(timer); timer = null; moved = true; }
+  });
+  const clear = () => { if (timer) { clearTimeout(timer); timer = null; } };
+  el.addEventListener('pointercancel', clear);
+  el.addEventListener('pointerleave', clear);
+  el.addEventListener('pointerup', e => {
+    if (timer) { clearTimeout(timer); timer = null; if (!longFired && !moved) onTap(); }
+  });
+  el.addEventListener('contextmenu', e => { e.preventDefault(); clear(); onLong(); });
+  el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onTap(); } });
+}
+
+/* ---------- 이동 ---------- */
+function go(next) {
+  navStack.push({ ...view });
+  view = Object.assign({ name: 'home', tab: 'notes', query: '' }, next);
+  selectMode = false; selected.clear();
+  render();
+  $('main').scrollTop = 0;
+  $('appbar').classList.remove('scrolled');
+}
+function back() {
+  if (selectMode) { exitSelect(); return; }
+  if (!navStack.length) return;
+  view = navStack.pop();
+  selectMode = false; selected.clear();
+  render();
+  $('main').scrollTop = 0;
+}
+function switchTab(tab) {
+  navStack = [];
+  view = { name: tab === 'notes' ? 'home' : tab, tab, query: '' };
+  selectMode = false; selected.clear();
+  render();
+  $('main').scrollTop = 0;
+  $('appbar').classList.remove('scrolled');
+}
+function openFolder(fid) { go({ name: 'list', tab: 'notes', folderId: fid }); }
+function openTag(tag) { go({ name: 'tag', tab: 'notes', tag }); }
+
+/* ---------- 선택 ---------- */
+function startSelect() { selectMode = true; selected.clear(); render(); }
+function exitSelect() { selectMode = false; selected.clear(); render(); }
+function selectAll() {
+  const ids = $('main').querySelectorAll('[data-note]');
+  ids.forEach(el => selected.add(el.dataset.note));
+  render();
+}
+function toggleSelect(id) {
+  if (selected.has(id)) selected.delete(id); else selected.add(id);
+  render();
+}
+async function bulkAction(kind) {
+  const ids = [...selected];
+  if (!ids.length) return toast('노트를 먼저 선택하세요');
+  if (kind === 'move') {
+    folderPicker(null, async fid => {
+      ids.forEach(id => { const n = byId(id); if (n) { n.folderId = fid; n.updated = Date.now(); } });
+      await saveState(); exitSelect(); toast(ids.length + '개 노트를 옮겼어요');
+    });
+    return;
+  }
+  if (kind === 'favorite') {
+    ids.forEach(id => { const n = byId(id); if (n) n.favorite = true; });
+    await saveState(); exitSelect(); toast('즐겨찾기에 추가했어요');
+    return;
+  }
+  if (kind === 'pin') {
+    ids.forEach(id => { const n = byId(id); if (n) n.pinned = true; });
+    await saveState(); exitSelect(); toast('상단에 고정했어요');
+    return;
+  }
+  if (kind === 'trash') {
+    const ok = await askConfirm('휴지통으로 이동할까요?', ids.length + '개 노트를 휴지통으로 옮깁니다. 설정 → 휴지통에서 복원할 수 있어요.', '이동', true);
+    if (!ok) return;
+    ids.forEach(id => { const n = byId(id); if (n) n.deletedAt = Date.now(); });
+    await saveState(); exitSelect(); toast('휴지통으로 이동했어요');
+  }
+}
+
+/* ---------- 노트 동작 ---------- */
+function newNote() {
+  const fid = view.name === 'list' && view.folderId ? view.folderId : 'default';
+  const now = Date.now();
+  const n = { id: uid(), title: '', body: '', folderId: fid, favorite: false, created: now, updated: now };
+  state.notes.unshift(n);
+  saveState();
+  openEditor(n.id, { isNew: true });
+}
+function noteActions(id) {
+  const n = byId(id); if (!n) return;
+  openSheet(noteTitle(n), '<div class="picklist">' +
+    '<button class="pickrow" data-a="pin"><span class="pick-label">' + (n.pinned ? '고정 해제' : '상단 고정') + '</span>' + icon('pin') + '</button>' +
+    '<button class="pickrow" data-a="favorite"><span class="pick-label">' + (n.favorite ? '즐겨찾기 해제' : '즐겨찾기') + '</span>' + icon('star') + '</button>' +
+    '<button class="pickrow" data-a="move"><span class="pick-label">폴더 이동<small>' + esc(folderName(n.folderId)) + '</small></span>' + icon('folder') + '</button>' +
+    '<button class="pickrow" data-a="duplicate"><span class="pick-label">복제</span>' + icon('doc') + '</button>' +
+    '<button class="pickrow" data-a="share"><span class="pick-label">공유</span>' + icon('share') + '</button>' +
+    '<button class="pickrow danger" data-a="trash"><span class="pick-label">휴지통으로 이동</span>' + icon('trash') + '</button>' +
+    '</div>');
+  $('sheetBody').querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
+    const a = b.dataset.a; closeSheet(); doNoteAction(id, a);
+  });
+}
+async function doNoteAction(id, action) {
+  const n = byId(id); if (!n) return;
+  if (action === 'pin') { n.pinned = !n.pinned; await saveState(); render(); toast(n.pinned ? '상단에 고정했어요' : '고정을 해제했어요'); return; }
+  if (action === 'favorite') { n.favorite = !n.favorite; await saveState(); render(); toast(n.favorite ? '즐겨찾기에 추가했어요' : '즐겨찾기에서 뺐어요'); return; }
+  if (action === 'move') { folderPicker(n.folderId, async fid => { n.folderId = fid; n.updated = Date.now(); await saveState(); render(); toast('노트를 옮겼어요'); }); return; }
+  if (action === 'duplicate') {
+    const now = Date.now();
+    const copy = { ...n, id: uid(), title: (n.title || '제목 없음') + ' (복사)', created: now, updated: now };
+    state.notes.unshift(copy); await saveState(); render(); toast('노트를 복제했어요'); return;
+  }
+  if (action === 'share') { openShareSheet(n); return; }
+  if (action === 'trash') {
+    const ok = await askConfirm('휴지통으로 이동할까요?', '설정 → 휴지통에서 다시 복원할 수 있어요.', '이동', true);
+    if (!ok) return;
+    n.deletedAt = Date.now(); await saveState(); render(); toast('휴지통으로 이동했어요');
+  }
+}
+
+/* ---------- 폴더 ---------- */
+async function createFolder(parentId) {
+  const name = await askText('새 폴더', '폴더 이름', '', '만들기');
+  if (!name) return;
+  const f = { id: uid(), name: name.slice(0, 35), parentId: parentId || 'default' };
+  state.folders.push(f);
+  await saveState();
+  render();
+  toast('폴더를 만들었어요');
+}
+function folderActions(fid) {
+  const f = folderOf(fid); if (!f) return;
+  const rows = [];
+  rows.push('<button class="pickrow" data-fa="child"><span class="pick-label">하위 폴더 만들기</span>' + icon('plus') + '</button>');
+  if (fid !== 'default') {
+    rows.push('<button class="pickrow" data-fa="rename"><span class="pick-label">이름 변경<small>' + esc(f.name) + '</small></span>' + icon('pencil') + '</button>');
+    rows.push('<button class="pickrow" data-fa="color"><span class="pick-label">색상 변경</span>' + icon('folder') + '</button>');
+    rows.push('<button class="pickrow" data-fa="move"><span class="pick-label">다른 폴더로 이동<small>' + esc(folderPath(fid).join(' / ')) + '</small></span>' + icon('move') + '</button>');
+    rows.push('<button class="pickrow danger" data-fa="delete"><span class="pick-label">폴더 삭제<small>안의 노트는 상위 폴더로 이동</small></span>' + icon('trash') + '</button>');
+  }
+  openSheet(f.name, '<div class="picklist">' + rows.join('') + '</div>');
+  $('sheetBody').querySelectorAll('[data-fa]').forEach(b => b.onclick = () => {
+    const a = b.dataset.fa; closeSheet(); doFolderAction(fid, a);
+  });
+}
+async function doFolderAction(fid, action) {
+  const f = folderOf(fid); if (!f) return;
+  if (action === 'child') return createFolder(fid);
+  if (action === 'rename') {
+    const name = await askText('폴더 이름', '폴더 이름', f.name, '저장');
+    if (!name) return;
+    f.name = name.slice(0, 35); await saveState(); render(); toast('이름을 바꿨어요'); return;
+  }
+  if (action === 'color') return chooseFolderColor(fid);
+  if (action === 'move') {
+    folderPicker(null, async target => {
+      if (target === fid || descendants(fid).has(target)) return toast('자기 폴더 안으로는 옮길 수 없어요');
+      f.parentId = target; await saveState(); render(); toast('폴더를 옮겼어요');
+    }, [fid, ...descendants(fid)]);
+    return;
+  }
+  if (action === 'delete') {
+    const ok = await askConfirm('폴더를 삭제할까요?', '“' + f.name + '” 폴더를 지웁니다. 안의 노트와 하위 폴더는 상위 폴더로 옮겨집니다.', '삭제', true);
+    if (!ok) return;
+    const parent = f.parentId || 'default';
+    state.notes.forEach(n => { if (n.folderId === fid) n.folderId = parent; });
+    state.folders.forEach(x => { if (x.parentId === fid) x.parentId = parent; });
+    state.folders = state.folders.filter(x => x.id !== fid);
+    if (view.name === 'list' && view.folderId === fid) view.folderId = parent;
+    await saveState(); render(); toast('폴더를 삭제했어요');
+  }
+}
+function chooseFolderColor(fid) {
+  const f = folderOf(fid); if (!f) return;
+  const colors = ['#c89a52', '#c96b6b', '#5b82c9', '#4e9c86', '#8b74c6', '#6c7a89', '#c97f45', '#c46f9d'];
+  openSheet('폴더 색상', '<div class="swatches">' + colors.map(c =>
+    '<button class="swatch' + (f.color === c ? ' on' : '') + '" data-color="' + c + '" style="background:' + c + '" aria-label="' + c + '">' +
+    (f.color === c ? icon('check') : '') + '</button>').join('') + '</div>');
+  $('sheetBody').querySelectorAll('[data-color]').forEach(b => b.onclick = async () => {
+    f.color = b.dataset.color; await saveState(); closeSheet(); render(); toast('색상을 바꿨어요');
+  });
+}
+function folderPicker(current, onPick, excluded) {
+  const block = new Set(excluded || []);
+  const options = state.folders.filter(f => !block.has(f.id)).map(f => {
+    const path = folderPath(f.id);
+    return { value: f.id, label: f.name, note: path.length > 1 ? path.join(' / ') : (f.id === 'default' ? '최상위' : '기본 폴더') };
+  });
+  chooseList('폴더 선택', options, current, onPick);
+}
+
+/* ---------- 휴지통 ---------- */
+function trashActions(id) {
+  const n = byId(id); if (!n) return;
+  openSheet(noteTitle(n), '<div class="picklist">' +
+    '<button class="pickrow" data-ta="restore"><span class="pick-label">복원</span>' + icon('upload') + '</button>' +
+    '<button class="pickrow danger" data-ta="erase"><span class="pick-label">영구 삭제</span>' + icon('trash') + '</button></div>');
+  $('sheetBody').querySelectorAll('[data-ta]').forEach(b => b.onclick = () => {
+    const a = b.dataset.ta; closeSheet();
+    if (a === 'restore') {
+      const note = byId(id); if (!note) return;
+      delete note.deletedAt; note.updated = Date.now();
+      saveState().then(() => { render(); toast('노트를 복원했어요'); });
+    } else {
+      askConfirm('영구 삭제할까요?', '되돌릴 수 없습니다.', '삭제', true).then(ok => {
+        if (!ok) return;
+        state.notes = state.notes.filter(x => x.id !== id);
+        saveState().then(() => { render(); toast('삭제했어요'); });
+      });
+    }
+  });
+}
+async function emptyTrash() {
+  const n = state.notes.filter(x => x.deletedAt).length;
+  if (!n) return;
+  const ok = await askConfirm('휴지통을 비울까요?', n + '개 노트를 영구 삭제합니다. 되돌릴 수 없습니다.', '비우기', true);
+  if (!ok) return;
+  state.notes = state.notes.filter(x => !x.deletedAt);
+  await saveState(); render(); toast('휴지통을 비웠어요');
+}
+
+/* ---------- 목록 메뉴 ---------- */
+function openListMenu() {
+  openSheet('목록', '<div class="picklist">' +
+    '<button class="pickrow" data-lm="sort"><span class="pick-label">정렬<small>' + sortLabel() + '</small></span>' + icon('sort') + '</button>' +
+    '<button class="pickrow" data-lm="select"><span class="pick-label">여러 개 선택</span>' + icon('boxcheck') + '</button>' +
+    (view.name === 'list' ? '<button class="pickrow" data-lm="folder"><span class="pick-label">폴더 관리</span>' + icon('folder') + '</button>' : '') +
+    '</div>');
+  $('sheetBody').querySelectorAll('[data-lm]').forEach(b => b.onclick = () => {
+    const a = b.dataset.lm; closeSheet();
+    if (a === 'sort') openSortSheet();
+    if (a === 'select') startSelect();
+    if (a === 'folder') folderActions(view.folderId);
+  });
+}
+function sortLabel() {
+  return { recent: '최근 수정순', created: '만든 날짜순', title: '제목순', oldest: '오래된 순' }[state.sort] || '최근 수정순';
+}
+function openSortSheet() {
+  chooseList('정렬', [
+    { value: 'recent', label: '최근 수정순', note: '방금 고친 노트부터' },
+    { value: 'created', label: '만든 날짜순', note: '새로 만든 노트부터' },
+    { value: 'title', label: '제목순', note: '가나다순' },
+    { value: 'oldest', label: '오래된 순', note: '수정한 지 오래된 노트부터' }
+  ], state.sort, async v => {
+    state.sort = v; await saveState(); render(); toast('정렬을 바꿨어요');
+  });
+}
+
+/* ---------- 설정 동작 ---------- */
+async function settingsAction(act) {
+  if (act === 'backup') return backup();
+  if (act === 'restore') return $('importFile').click();
+  if (act === 'trash') return go({ name: 'trash', tab: 'settings' });
+  if (act === 'theme') {
+    chooseList('테마', [
+      { value: 'system', label: '기기 설정에 맞춤' },
+      { value: 'light', label: '라이트' },
+      { value: 'dark', label: '다크' }
+    ], state.theme, async v => { state.theme = v; applyTheme(); await saveState(); render(); });
+    return;
+  }
+  if (act === 'font') {
+    chooseList('본문 글자 크기', [
+      { value: 'small', label: '작게' },
+      { value: 'normal', label: '보통' },
+      { value: 'large', label: '크게' }
+    ], state.fontSize, async v => { state.fontSize = v; applyFont(); await saveState(); render(); });
+    return;
+  }
+  if (act === 'releases') return showReleases();
+  if (act === 'help') return showHelp();
+  if (act === 'reset') {
+    const ok = await askConfirm('전체 초기화할까요?', '모든 노트와 폴더를 지웁니다. 되돌릴 수 없습니다. 먼저 JSON 백업을 권장합니다.', '모두 삭제', true);
+    if (!ok) return;
+    state.notes = []; state.folders = [{ id: 'default', name: '기본 폴더' }];
+    await saveState(); render(); toast('초기화했어요');
+  }
+}
+
+/* ---------- 에디터 ---------- */
+function setStatus(t) { const el = $('edStatus'); if (el) el.textContent = t; }
+function openEditor(id, opts) {
+  const n = byId(id); if (!n) return;
+  const o = opts || {};
+  editing = n; isNewNote = !!o.isNew; edMode = 'edit';
+  listScroll = $('main').scrollTop;
+  $('edTitle').value = n.title || '';
+  $('edBody').value = n.body || '';
+  $('editor').classList.add('open');
+  $('editor').setAttribute('aria-hidden', 'false');
+  document.body.classList.add('editing');
+  setEditorMode('edit');
+  updateEditorChrome();
+  updateEditorMeta();
+  setStatus('저장됨');
+  $('edScroll').scrollTop = 0;
+  autosize();
+  if (!o.isNew && todoStats(n).total) setEditorMode('preview');
+  if (o.isNew) { try { $('edTitle').focus(); $('edTitle').setSelectionRange($('edTitle').value.length, $('edTitle').value.length); } catch (e) { } }
+}
+function closeEditor() {
+  if (!editing) return;
+  const n = editing;
+  if (isNewNote && !(n.title || '').trim() && !(n.body || '').trim()) {
+    state.notes = state.notes.filter(x => x.id !== n.id);
+  }
+  editing = null; isNewNote = false; edMode = 'edit';
+  clearTimeout(saveTimer); saveTimer = 0;
+  $('editor').classList.remove('open');
+  $('editor').setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('editing');
+  saveState();
+  render();
+  requestAnimationFrame(() => { $('main').scrollTop = listScroll; });
+}
+function editorInput() {
+  if (!editing) return;
+  editing.title = $('edTitle').value;
+  editing.body = $('edBody').value;
+  editing.updated = Date.now();
+  scheduleSave();
+  updateEditorMeta();
+  autosize();
+}
+function updateEditorChrome() {
+  if (!editing) return;
+  $('edFav').innerHTML = editing.favorite ? icon('starFill') : icon('star');
+  $('edFav').classList.toggle('on', !!editing.favorite);
+  $('edFav').setAttribute('aria-pressed', editing.favorite ? 'true' : 'false');
+  $('edPin').innerHTML = editing.pinned ? icon('pinFill') : icon('pin');
+  $('edPin').classList.toggle('on', !!editing.pinned);
+  $('edPin').setAttribute('aria-pressed', editing.pinned ? 'true' : 'false');
+}
+function updateEditorMeta() {
+  if (!editing) return;
+  const st = todoStats(editing);
+  const chars = String(editing.body || '').replace(/\s/g, '').length;
+  const folder = folderName(editing.folderId);
+  $('edMeta').innerHTML = '<button class="meta-folder" id="metaFolder">' + esc(folder) + icon('chev') + '</button>' +
+    '<span>·</span><span>' + fmtFull(editing.updated) + ' 수정</span>' +
+    '<span>·</span><span>' + chars + '자</span>' +
+    (st.total ? '<span>·</span><span>☑ ' + st.done + '/' + st.total + '</span>' : '');
+  const mf = $('metaFolder');
+  if (mf) mf.onclick = () => {
+    if (!editing) return;
+    folderPicker(editing.folderId, async fid => {
+      if (!editing) return;
+      editing.folderId = fid; editing.updated = Date.now();
+      await saveState(); updateEditorMeta(); toast('폴더를 옮겼어요');
+    });
+  };
+}
+function autosize() {
+  const ta = $('edBody');
+  if (!ta || ta.hidden) return;
+  ta.style.height = 'auto';
+  const min = Math.max(220, window.innerHeight * 0.42);
+  ta.style.height = Math.max(min, ta.scrollHeight + 2) + 'px';
+}
+function renderEditorFoot() {
+  const pv = edMode === 'preview';
+  $('edFootIn').innerHTML = pv
+    ? '<button class="ed-tool" data-tool="edit">' + icon('pencil') + '<span>편집</span></button>' +
+      '<button class="ed-tool" data-tool="share">' + icon('share') + '<span>공유</span></button>'
+    : '<button class="ed-tool" data-tool="format"><span class="glyph">Aa</span><span>서식</span></button>' +
+      '<button class="ed-tool" data-tool="check">' + icon('boxcheck') + '<span>체크</span></button>' +
+      '<button class="ed-tool" data-tool="preview">' + icon('eye') + '<span>보기</span></button>' +
+      '<button class="ed-tool" data-tool="share">' + icon('share') + '<span>공유</span></button>';
+  $('edFootIn').querySelectorAll('[data-tool]').forEach(b => b.onclick = () => editorTool(b.dataset.tool));
+}
+function setEditorMode(mode) {
+  edMode = mode;
+  const pv = mode === 'preview';
+  $('edTitle').hidden = pv;
+  $('edViewTitle').hidden = !pv;
+  $('edBody').hidden = pv;
+  $('edView').hidden = !pv;
+  if (pv) renderPreview(); else autosize();
+  renderEditorFoot();
+}
+function renderPreview() {
+  if (!editing) return;
+  const body = String(editing.body || '');
+  const title = (editing.title || '').trim() || noteTitle(editing);
+  const keep = $('edScroll').scrollTop;
+  $('edViewTitle').textContent = title;
+  $('edView').innerHTML = body.trim() ? md(body) : '<p class="pv-empty">내용이 없어요.</p>';
+  $('edView').querySelectorAll('.md-check').forEach(el => {
+    const toggle = () => toggleCheckLine(Number(el.dataset.line));
+    el.addEventListener('click', toggle);
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+  });
+  $('edScroll').scrollTop = keep;
+}
+function toggleCheckLine(i) {
+  if (!editing) return;
+  const lines = String(editing.body || '').split('\n');
+  const line = lines[i];
+  if (!line) return;
+  const m = line.match(/^(\s*[-*]\s+\[)([ xX])(\].*)$/);
+  if (!m) return;
+  lines[i] = m[1] + (m[2].toLowerCase() === 'x' ? ' ' : 'x') + m[3];
+  editing.body = lines.join('\n');
+  editing.updated = Date.now();
+  $('edBody').value = editing.body;
+  saveState();
+  updateEditorMeta();
+  renderPreview();
+}
+function md(src) {
+  const lines = String(src || '').split('\n');
+  let out = '';
+  lines.forEach((raw, i) => {
+    const line = raw.replace(/\s+$/, '');
+    if (!line.trim()) { out += '<div class="md-gap"></div>'; return; }
+    let m;
+    if ((m = line.match(/^(#{1,3})\s+(.*)$/))) {
+      const lv = Math.min(m[1].length, 2);
+      out += '<h' + (lv + 1) + ' class="md-h' + lv + '">' + inlineMd(m[2]) + '</h' + (lv + 1) + '>';
+      return;
+    }
+    if ((m = line.match(/^[-*]\s+\[([ xX])\]\s?(.*)$/))) {
+      const done = m[1].toLowerCase() === 'x';
+      out += '<div class="md-check' + (done ? ' done' : '') + '" role="checkbox" aria-checked="' + done + '" tabindex="0" data-line="' + i + '">' +
+        '<span class="box">' + (done ? icon('check') : '') + '</span><span class="txt">' + inlineMd(m[2]) + '</span></div>';
+      return;
+    }
+    if ((m = line.match(/^[-*]\s+(.*)$/))) { out += '<div class="md-li"><span class="md-bullet">•</span><span>' + inlineMd(m[1]) + '</span></div>'; return; }
+    if ((m = line.match(/^(\d+)\.\s+(.*)$/))) { out += '<div class="md-li"><span class="md-bullet">' + m[1] + '.</span><span>' + inlineMd(m[2]) + '</span></div>'; return; }
+    if (/^>\s?/.test(line)) { out += '<div class="md-quote">' + inlineMd(line.replace(/^>\s?/, '')) + '</div>'; return; }
+    if (/^(---|\*\*\*)$/.test(line.trim())) { out += '<hr class="md-hr">'; return; }
+    out += '<p class="md-p">' + inlineMd(line) + '</p>';
+  });
+  return out;
+}
+function inlineMd(s) {
+  let h = esc(s);
+  h = h.replace(/`([^`]+)`/g, '<code>$1</code>');
+  h = h.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  h = h.replace(/~~([^~]+)~~/g, '<del>$1</del>');
+  h = h.replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, '$1<em>$2</em>');
+  h = h.replace(/(^|\s)(#[\p{L}\p{N}_-]{1,24})/gu, '$1<span class="md-tag">$2</span>');
+  return h;
+}
+function editorTool(tool) {
+  if (!editing) return;
+  if (tool === 'edit') { setEditorMode('edit'); $('edBody').focus(); return; }
+  if (tool === 'preview') { setEditorMode('preview'); return; }
+  if (tool === 'share') { openShareSheet(snapshot()); return; }
+  if (tool === 'format') { openFormatSheet(); return; }
+  if (tool === 'check') {
+    // 커서가 있는 줄을 체크리스트로 만들고, 이미 체크리스트면 다음 줄에 하나 더 만든다
+    const ta = $('edBody'); const v = ta.value;
+    const s = ta.selectionStart;
+    const ls = v.lastIndexOf('\n', s - 1) + 1;
+    let le = v.indexOf('\n', s); if (le < 0) le = v.length;
+    const line = v.slice(ls, le);
+    if (/^\s*[-*]\s+\[[ xX]\]\s?/.test(line)) {
+      const insert = '\n- [ ] ';
+      ta.value = v.slice(0, le) + insert + v.slice(le);
+      const pos = le + insert.length;
+      ta.selectionStart = ta.selectionEnd = pos;
+    } else {
+      ta.value = v.slice(0, ls) + '- [ ] ' + v.slice(ls);
+      const pos = s + 6;
+      ta.selectionStart = ta.selectionEnd = pos;
+    }
+    ta.dispatchEvent(new Event('input'));
+    ta.focus();
+  }
+}
+function openFormatSheet() {
+  const opts = [
+    ['h1', 'H1', '제목'], ['h2', 'H2', '소제목'], ['body', 'A', '본문'], ['bold', 'B', '굵게'],
+    ['italic', 'I', '기울임'], ['strike', 'S', '취소선'], ['bullet', '•', '글머리'], ['num', '1.', '번호'],
+    ['check', '☑', '체크'], ['quote', '❝', '인용'], ['divider', '—', '구분선']
+  ];
+  openSheet('서식', '<div class="fmtgrid">' + opts.map(o =>
+    '<button class="fmtbtn" data-fmt="' + o[0] + '"><b>' + o[1] + '</b><small>' + o[2] + '</small></button>').join('') + '</div>' +
+    '<p class="sheet-note">선택한 줄이나 글자에 적용됩니다. 마크다운 문법(#, **, - [ ])으로 저장되니 다른 앱에서도 읽을 수 있어요.</p>');
+  $('sheetBody').querySelectorAll('[data-fmt]').forEach(b => b.onclick = () => {
+    const kind = b.dataset.fmt; closeSheet();
+    setTimeout(() => { applyFormat(kind); $('edBody').focus(); }, 20);
+  });
+}
+function applyFormat(kind) {
+  const ta = $('edBody');
+  if (!editing || ta.hidden) return;
+  const v = ta.value;
+  let a = ta.selectionStart, b = ta.selectionEnd;
+  if (a == null) { a = b = v.length; }
+  if (kind === 'divider') {
+    const ins = (a > 0 && v[a - 1] !== '\n' ? '\n' : '') + '---\n';
+    ta.value = v.slice(0, a) + ins + v.slice(b);
+    ta.selectionStart = ta.selectionEnd = a + ins.length;
+    ta.dispatchEvent(new Event('input'));
+    return;
+  }
+  if (kind === 'bold' || kind === 'italic' || kind === 'strike') {
+    const mark = kind === 'bold' ? '**' : kind === 'italic' ? '*' : '~~';
+    if (a === b) {
+      ta.value = v.slice(0, a) + mark + mark + v.slice(b);
+      ta.selectionStart = ta.selectionEnd = a + mark.length;
+    } else {
+      const t = v.slice(a, b);
+      if (t.startsWith(mark) && t.endsWith(mark) && t.length >= mark.length * 2) {
+        ta.value = v.slice(0, a) + t.slice(mark.length, -mark.length) + v.slice(b);
+        ta.selectionStart = a; ta.selectionEnd = b - mark.length * 2;
+      } else {
+        ta.value = v.slice(0, a) + mark + t + mark + v.slice(b);
+        ta.selectionStart = a + mark.length; ta.selectionEnd = b + mark.length;
+      }
+    }
+    ta.dispatchEvent(new Event('input'));
+    return;
+  }
+  const ls = v.lastIndexOf('\n', a - 1) + 1;
+  let le = v.indexOf('\n', b); if (le < 0) le = v.length;
+  const lines = v.slice(ls, le).split('\n');
+  const strip = /^(?:#{1,6}\s+|>\s?|[-*]\s+\[[ xX]\]\s?|[-*]\s+|\d+\.\s+)/;
+  const cleaned = lines.map(l => l.replace(strip, ''));
+  let out;
+  if (kind === 'num') out = cleaned.map((l, i) => l.trim() ? (i + 1) + '. ' + l : l);
+  else {
+    const prefix = { h1: '# ', h2: '## ', body: '', bullet: '- ', check: '- [ ] ', quote: '> ' }[kind] || '';
+    out = cleaned.map(l => l.trim() ? prefix + l : l);
+  }
+  const joined = out.join('\n');
+  ta.value = v.slice(0, ls) + joined + v.slice(le);
+  ta.selectionStart = ls; ta.selectionEnd = ls + joined.length;
+  ta.dispatchEvent(new Event('input'));
+}
+function snapshot() {
+  if (!editing) return null;
+  return { ...editing, title: $('edTitle').value, body: $('edBody').value, updated: Date.now() };
+}
+function editorMore() {
+  openSheet('노트', '<div class="picklist">' +
+    '<button class="pickrow" data-em="move"><span class="pick-label">폴더 이동<small>' + esc(folderName(editing.folderId)) + '</small></span>' + icon('folder') + '</button>' +
+    '<button class="pickrow" data-em="duplicate"><span class="pick-label">복제</span>' + icon('doc') + '</button>' +
+    '<button class="pickrow" data-em="share"><span class="pick-label">공유</span>' + icon('share') + '</button>' +
+    '<button class="pickrow danger" data-em="trash"><span class="pick-label">휴지통으로 이동</span>' + icon('trash') + '</button></div>');
+  $('sheetBody').querySelectorAll('[data-em]').forEach(b => b.onclick = () => {
+    const a = b.dataset.em; closeSheet();
+    editorMenuAction(a);
+  });
+}
+async function editorMenuAction(a) {
+  if (!editing) return;
+  if (a === 'move') {
+    folderPicker(editing.folderId, async fid => {
+      if (!editing) return;
+      editing.folderId = fid; editing.updated = Date.now();
+      await saveState(); updateEditorMeta(); toast('폴더를 옮겼어요');
+    });
+    return;
+  }
+  if (a === 'duplicate') {
+    const n = snapshot(); if (!n) return;
+    const now = Date.now();
+    state.notes.unshift({ ...n, id: uid(), title: (n.title || '제목 없음') + ' (복사)', created: now, updated: now });
+    await saveState(); toast('노트를 복제했어요');
+    return;
+  }
+  if (a === 'share') { openShareSheet(snapshot()); return; }
+  if (a === 'trash') {
+    const ok = await askConfirm('휴지통으로 이동할까요?', '설정 → 휴지통에서 다시 복원할 수 있어요.', '이동', true);
+    if (!ok) return;
+    editing.deletedAt = Date.now();
+    closeEditor();
+    toast('휴지통으로 이동했어요');
+  }
+}
+
+/* ---------- 공유 ---------- */
+function plainBody(n) {
+  return String(n.body || '').split('\n').map(plainLine).join('\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+function openShareSheet(n) {
+  if (!n) return;
+  openSheet('공유', '<div class="picklist">' +
+    '<button class="pickrow" data-sh="png"><span class="pick-label">이미지<small>여러 장 PNG로 저장·공유</small></span>' + icon('doc') + '</button>' +
+    '<button class="pickrow" data-sh="long"><span class="pick-label">긴 이미지 한 장<small>스크롤 없이 한 번에</small></span>' + icon('note') + '</button>' +
+    '<button class="pickrow" data-sh="pdf"><span class="pick-label">PDF 저장 / 인쇄<small>인쇄 화면에서 PDF로 저장</small></span>' + icon('doc') + '</button>' +
+    '<button class="pickrow" data-sh="text"><span class="pick-label">텍스트로 공유<small>제목과 내용을 그대로</small></span>' + icon('share') + '</button>' +
+    '</div>');
+  $('sheetBody').querySelectorAll('[data-sh]').forEach(b => b.onclick = () => {
+    const kind = b.dataset.sh; closeSheet();
+    setTimeout(() => {
+      try {
+        if (kind === 'png') shareImages(n);
+        if (kind === 'long') shareLong(n);
+        if (kind === 'pdf') printNote(n);
+        if (kind === 'text') shareText(n);
+      } catch (e) { toast('공유하지 못했어요: ' + e.message); }
+    }, 30);
+  });
+}
+function makePages(n) {
+  const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
+  if (!ctx) throw new Error('Canvas not available');
+  const W = 1000, H = 1414, margin = 78, textW = W - margin * 2;
+  canvas.width = W; canvas.height = H;
+  const font = '32px sans-serif';
+  ctx.font = font;
+  const lines = [];
+  String(plainBody(n) || ' ').replace(/\t/g, '    ').split('\n').forEach(paragraph => {
+    if (!paragraph) { lines.push(''); return; }
+    let line = '';
+    for (const ch of paragraph) {
+      if (ctx.measureText(line + ch).width > textW && line) { lines.push(line); line = ch; }
+      else line += ch;
+    }
+    lines.push(line);
+  });
+  const per = 29, pages = [];
+  for (let start = 0; start < lines.length || start === 0; start += per) {
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#4a54c4'; ctx.fillRect(margin, 72, 66, 7);
+    ctx.fillStyle = '#1a1b1f'; ctx.font = '700 46px sans-serif';
+    let title = noteTitle(n);
+    while (ctx.measureText(title).width > textW && title.length > 1) title = title.slice(0, -2) + '…';
+    ctx.fillText(title, margin, 158);
+    ctx.fillStyle = '#7c7e85'; ctx.font = '24px sans-serif';
+    ctx.fillText('모아노트 · ' + new Date(n.updated).toLocaleDateString('ko-KR'), margin, 205);
+    ctx.strokeStyle = '#e6e4df'; ctx.beginPath(); ctx.moveTo(margin, 240); ctx.lineTo(W - margin, 240); ctx.stroke();
+    ctx.font = font; ctx.fillStyle = '#2b2d33';
+    lines.slice(start, start + per).forEach((line, i) => ctx.fillText(line, margin, 298 + i * 35));
+    ctx.fillStyle = '#a2a3a9'; ctx.font = '22px sans-serif';
+    ctx.fillText((Math.floor(start / per) + 1) + ' / ' + Math.max(1, Math.ceil(lines.length / per)), W - 165, H - 64);
+    pages.push(canvas.toDataURL('image/png'));
+  }
+  return pages;
+}
+async function shareText(n) {
+  const txt = noteTitle(n) + '\n\n' + plainBody(n);
+  if (navigator.share) {
+    try { await navigator.share({ title: noteTitle(n), text: txt }); return; }
+    catch (e) { if (e.name === 'AbortError') return; }
+  }
+  try { await navigator.clipboard.writeText(txt); toast('텍스트를 복사했어요'); }
+  catch (e) {
+    const t = document.createElement('textarea');
+    t.value = txt; t.style.position = 'fixed'; document.body.append(t); t.select();
+    document.execCommand('copy'); t.remove(); toast('텍스트를 복사했어요');
+  }
+}
+async function shareImages(n) {
+  const imgs = makePages(n);
+  const files = await Promise.all(imgs.map(async (s, i) => new File([await (await fetch(s)).blob()], 'moanote-' + (i + 1) + '.png', { type: 'image/png' })));
+  if (navigator.canShare && navigator.canShare({ files }) && navigator.share) {
+    try { await navigator.share({ files, title: noteTitle(n) }); return; }
+    catch (e) { if (e.name === 'AbortError') return; }
+  }
+  imgs.forEach((s, i) => { const a = document.createElement('a'); a.href = s; a.download = 'moanote-' + (i + 1) + '.png'; document.body.append(a); a.click(); a.remove(); });
+  toast('PNG ' + imgs.length + '장을 저장했어요');
+}
+function shareLong(n) {
+  const imgs = makePages(n);
+  if (imgs.length === 1) { downloadData(imgs[0], 'moanote-long.png'); return; }
+  const first = new Image();
+  first.onload = () => {
+    const c = document.createElement('canvas');
+    c.width = first.naturalWidth; c.height = first.naturalHeight * imgs.length;
+    if (c.height > 32000) { toast('너무 길어요 · 여러 장 PNG를 이용하세요'); return; }
+    const ctx = c.getContext('2d'); let loaded = 0;
+    imgs.forEach((s, i) => {
+      const im = new Image();
+      im.onload = () => { ctx.drawImage(im, 0, i * first.naturalHeight); if (++loaded === imgs.length) downloadData(c.toDataURL('image/png'), 'moanote-long.png'); };
+      im.src = s;
+    });
+  };
+  first.src = imgs[0];
+}
+function downloadData(s, name) {
+  const a = document.createElement('a'); a.href = s; a.download = name; document.body.append(a); a.click(); a.remove();
+  toast('이미지를 저장했어요');
+}
+function printNote(n) {
+  const frame = document.createElement('iframe');
+  frame.style.cssText = 'position:fixed;left:-9999px;width:1px;height:1px';
+  document.body.append(frame);
+  const d = frame.contentDocument;
+  d.open();
+  d.write('<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>' + esc(noteTitle(n)) + '</title>' +
+    '<style>body{font:16px/1.8 -apple-system,"Apple SD Gothic Neo",sans-serif;padding:30px;color:#1a1b1f}h1{font-size:24px;line-height:1.35}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;color:#33353b}@page{margin:18mm}</style></head><body><h1>' +
+    esc(noteTitle(n)) + '</h1><pre>' + esc(plainBody(n)) + '</pre></body></html>');
+  d.close();
+  setTimeout(() => {
+    frame.contentWindow.focus(); frame.contentWindow.print();
+    setTimeout(() => frame.remove(), 1500);
+  }, 250);
+}
+
+/* ---------- 백업 ---------- */
+function download(blob, name) {
+  const u = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = u; a.download = name; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(u), 60000);
+}
+function backup() {
+  const payload = { app: 'moanote', version: 1, exported: new Date().toISOString(), data: state };
+  download(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }), 'moanote-backup-' + new Date().toISOString().slice(0, 10) + '.json');
+  toast('백업 파일을 저장했어요');
+}
+async function importBackup(e) {
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  try {
+    const j = JSON.parse(await f.text());
+    if (j.app !== 'moanote' || !Array.isArray(j.data && j.data.notes) || !Array.isArray(j.data && j.data.folders)) throw new Error('형식이 다름');
+    const ok = await askConfirm('백업을 복원할까요?', '노트 ' + j.data.notes.length + '개로 바꿉니다. 지금 노트는 대체됩니다.', '복원', false);
+    if (!ok) return;
+    state = normalize(Object.assign({}, defaults(), j.data));
+    applyTheme(); applyFont(); await saveState(); render();
+    toast('복원했어요');
+  } catch (err) {
+    toast('복원 실패 · 모아노트 JSON인지 확인하세요');
+  } finally {
+    e.target.value = '';
+  }
+}
+
+/* ---------- 도움말 · 내역 ---------- */
+function showReleases() {
+  openSheet('업데이트 내역', '<p class="sheet-text">모아노트 <b>v' + APP_VERSION + '</b> · 업데이트해도 같은 주소와 브라우저를 쓰면 기존 기록이 그대로 남습니다.</p>' +
+    '<div class="rel"><h4>v1.8.0 <span class="chip" style="height:22px;padding:0 9px;font-size:11px">최신</span></h4><ul>' +
+    '<li>목록을 제목·내용·날짜가 한눈에 들어오는 메모장 형태로 정리</li>' +
+    '<li>＋ 한 번으로 폴더 선택 없이 바로 새 노트 작성</li>' +
+    '<li>편집 화면에서 상단 고정·즐겨찾기 바로 지정, 홈에 고정 노트 표시</li>' +
+    '<li>체크리스트·굵게·제목·목록·인용 서식과 보기 모드(체크박스 탭으로 완료)</li>' +
+    '<li>#태그로 자동 분류, 태그 모아보기</li>' +
+    '<li>정렬(최근 수정·만든 날짜·제목·오래된 순), 길게 눌러 빠른 작업</li>' +
+    '<li>본문 글자 크기, 자동 저장 상태·글자 수·수정 시각 표시</li>' +
+    '<li>설정 화면을 iOS식 목록으로 정리(도움말 버튼 줄바꿈 수정), 다크 모드 색 정리</li>' +
+    '</ul></div>' +
+    '<div class="rel"><h4>v1.7.0</h4><ul><li>홈 화면에 앱으로 설치해 전체 화면으로 사용</li><li>오프라인에서도 열고 작성·저장</li><li>전용 앱 아이콘과 테마 컬러</li></ul></div>' +
+    '<div class="rel"><h4>v1.6.3</h4><ul><li>폴더 안 상단 뒤로가기</li><li>하위 폴더에서 이전 단계로 이동</li></ul></div>' +
+    '<div class="rel"><h4>v1.6.2</h4><ul><li>홈의 중복 노트 목록 제거, 폴더 중심으로 정리</li><li>폴더 안에서만 노트 목록·다중 선택·정렬</li></ul></div>' +
+    '<div class="rel"><h4>v1.5.0</h4><ul><li>여러 노트 선택 후 이동·즐겨찾기·휴지통</li><li>폴더 색상, 노트 상단 고정</li></ul></div>' +
+    '<div class="rel"><h4>v1.3.0</h4><ul><li>휴지통에서 노트 복구</li><li>정렬, 공유 시 최신 내용 반영</li></ul></div>' +
+    '<div class="rel"><h4>v1.2.0</h4><ul><li>여러 장 PNG·긴 이미지·PDF·텍스트 공유</li><li>도움말과 FAQ</li></ul></div>' +
+    '<div class="rel"><h4>v1.0.0</h4><ul><li>로컬 자동 저장, 폴더, 검색, 즐겨찾기, 테마</li><li>JSON 백업·복원, 공유</li></ul></div>' +
+    '<button class="btn primary wide" id="sheetDone" style="margin-top:16px">확인</button>');
+  $('sheetDone').onclick = closeSheet;
+}
+function showHelp() {
+  openSheet('도움말', '<div class="doc">' +
+    '<h3>① 새 노트</h3><p>오른쪽 아래 <b>＋</b>를 누르면 폴더를 고르지 않고 바로 새 노트가 열립니다. 제목을 적고 아래에 내용을 쓰면 자동 저장됩니다. 앞으로 나가면 빈 노트는 남지 않아요.</p>' +
+    '<h3>② 폴더</h3><p>홈에서 <b>폴더 > ＋ 새 폴더</b>로 만들고, 폴더를 열면 상단 오른쪽 <b>···</b>에서 이름·색상·위치를 바꾸거나 하위 폴더를 만들 수 있어요. 길게 눌러도 같은 메뉴가 열립니다.</p>' +
+    '<h3>③ 체크리스트와 서식</h3><p>편집 화면 아래 <b>Aa</b>에서 제목·굵게·목록 같은 서식을 넣고, <b>체크</b>로 할 일 줄을 만듭니다. <b>보기</b>로 바꾸면 체크박스가 보이고, 누르면 완료 처리됩니다. 서식은 <b>- [ ]</b>, <b>**</b>, <b>#</b> 같은 마크다운으로 저장돼 다른 앱에서도 읽힙니다.</p>' +
+    '<h3>④ 검색과 태그</h3><p>본문에 <b>#태그</b>를 쓰면 자동으로 태그가 됩니다. 홈 아래 태그를 누르면 그 태그의 노트만 모아 볼 수 있고, 검색창에 <b>#태그</b>를 쳐도 됩니다.</p>' +
+    '<h3>⑤ 정리</h3><p>노트를 <b>길게 누르면</b> 고정·즐겨찾기·이동·복제·휴지통 메뉴가 열립니다. 상단 <b>···</b>에서 여러 개 선택, 정렬을 할 수 있어요. 고정한 노트는 목록 위와 홈에 먼저 나옵니다.</p>' +
+    '<h3>⑥ 백업과 복원</h3><p><b>설정 > JSON 백업</b>으로 파일을 내려받고, 다른 기기에서는 <b>백업 복원</b>을 씁니다. 복원하면 지금 노트를 대체하니 먼저 백업하세요.</p>' +
+    '<h3>⑦ 공유</h3><p>노트의 <b>공유</b>에서 여러 장 PNG, 긴 이미지 한 장, PDF/인쇄, 텍스트를 고를 수 있어요. 기기 공유 메뉴가 없으면 이미지로 저장됩니다.</p>' +
+    '<h3>자주 묻는 질문</h3><p class="q"><b>Q. 업데이트하면 기록이 지워지나요?</b><br>같은 주소·같은 브라우저면 유지됩니다. 브라우저 데이터를 지우면 사라지니 백업하세요.</p>' +
+    '<p class="q"><b>Q. 아이폰에서 앱처럼 쓰려면?</b><br>Safari에서 이 주소를 열고 공유 → 홈 화면에 추가를 누르면 전체 화면으로 열립니다. 비행기 모드에서도 열리고 저장됩니다.</p>' +
+    '<p class="q"><b>Q. 첫 안내가 또 뜨나요?</b><br>아니요. 시작하기를 한 번 누르면 다시 뜨지 않습니다.</p>' +
+    '<button class="btn primary wide" id="sheetDone" style="margin-top:14px">확인</button></div>');
+  $('sheetDone').onclick = closeSheet;
+}
+
+/* ---------- 시작 ---------- */
+function bindShell() {
+  $('backBtn').onclick = back;
+  $('fab').onclick = newNote;
+  $('tabbar').addEventListener('click', e => {
+    const b = e.target.closest('[data-tab]');
+    if (b) switchTab(b.dataset.tab);
+  });
+  $('sheetClose').onclick = closeSheet;
+  $('scrim').onclick = closeSheet;
+  $('importFile').onchange = importBackup;
+  $('edBack').onclick = closeEditor;
+  $('edFav').onclick = () => {
+    if (!editing) return;
+    editing.favorite = !editing.favorite;
+    updateEditorChrome(); saveState();
+    toast(editing.favorite ? '즐겨찾기에 추가했어요' : '즐겨찾기에서 뺐어요');
+  };
+  $('edPin').onclick = () => {
+    if (!editing) return;
+    editing.pinned = !editing.pinned;
+    updateEditorChrome(); saveState();
+    toast(editing.pinned ? '상단에 고정했어요' : '고정을 해제했어요');
+  };
+  $('edMore').onclick = editorMore;
+  $('edTitle').addEventListener('input', editorInput);
+  $('edBody').addEventListener('input', editorInput);
+  $('edBody').addEventListener('focus', () => $('edBody').scrollIntoView({ block: 'nearest' }));
+  $('main').addEventListener('scroll', () => {
+    const scrolled = $('main').scrollTop > 4;
+    $('appbar').classList.toggle('scrolled', scrolled);
+  }, { passive: true });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      if ($('sheet').classList.contains('open')) { closeSheet(); return; }
+      if ($('editor').classList.contains('open')) { closeEditor(); return; }
+      if (selectMode) { exitSelect(); return; }
+      return;
+    }
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 's') {
+      e.preventDefault();
+      if ($('editor').classList.contains('open')) { saveState().then(() => toast('저장했어요')); }
+      else backup();
+    }
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'n') {
+      e.preventDefault(); if (!$('editor').classList.contains('open')) newNote();
+    }
+  });
+  document.addEventListener('gesturestart', e => e.preventDefault(), { passive: false });
+  document.addEventListener('dblclick', e => {
+    if (!['INPUT', 'TEXTAREA'].includes(e.target.tagName)) e.preventDefault();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && editing) { clearTimeout(saveTimer); saveState(); }
+  });
+  const vv = window.visualViewport;
+  if (vv) {
+    const onResize = () => {
+      const covered = window.innerHeight - vv.height > 120;
+      $('editor').classList.toggle('kbd', covered);
+    };
+    vv.addEventListener('resize', onResize);
+    vv.addEventListener('scroll', onResize);
+  }
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+    if (state.theme === 'system') { applyTheme(); }
+  });
+}
+function welcome() {
+  let seen = false;
+  try { seen = localStorage.getItem('moanote-welcome-v1') === '1'; } catch (e) { seen = true; }
+  if (seen) return;
+  openSheet('모아노트', '<p class="sheet-text">노트는 이 기기의 브라우저에만 저장되고 서버로 보내지 않습니다. 폴더로 나누고, #태그로 묶고, 체크리스트로 할 일을 관리해 보세요.</p>' +
+    '<p class="sheet-note">기기를 바꾸기 전에 설정 → JSON 백업으로 보관하세요.</p>' +
+    '<button class="btn primary wide" id="welcomeOk" style="margin-top:14px">시작하기</button>');
+  $('welcomeOk').onclick = () => {
+    try { localStorage.setItem('moanote-welcome-v1', '1'); } catch (e) { }
+    closeSheet();
+  };
+}
+function registerSW() {
+  if (!('serviceWorker' in navigator)) return;
+  const hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (hadController) toast('새 버전이 준비됐어요. 앱을 다시 열면 적용됩니다.');
+  });
+  const start = async () => {
+    try {
+      const reg = await navigator.serviceWorker.register('sw.js', { scope: './', updateViaCache: 'none' });
+      if (reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+      const check = () => { if (document.visibilityState === 'visible') reg.update().catch(() => { }); };
+      document.addEventListener('visibilitychange', check);
+      setInterval(check, 30 * 60 * 1000);
+    } catch (e) {
+      console.warn('서비스 워커 등록 실패', e);
+    }
+  };
+  if (document.readyState === 'complete') start();
+  else window.addEventListener('load', start, { once: true });
+}
+(async function init() {
+  try {
+    db = await openDB();
+    const saved = await readDB();
+    if (saved) state = normalize(saved);
+  } catch (e) {
+    console.error(e);
+    $('main').innerHTML = '<div class="empty"><strong>로컬 저장소를 열지 못했어요</strong><p>일반 브라우저에서 열어 주세요. 사생활 보호 모드에서는 저장이 막힐 수 있습니다.</p></div>';
+    $('tabbar').hidden = true;
+    $('fab').hidden = true;
+    return;
+  }
+  applyTheme(); applyFont();
+  bindShell();
+  render();
+  welcome();
+  registerSW();
 })();
-</script></body></html>
+})();
+</script>
+</body>
+</html>

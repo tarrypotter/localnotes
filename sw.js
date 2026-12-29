@@ -1,5 +1,5 @@
 /* 모아노트 서비스 워커 · 앱 셸 프리캐시 + 오프라인 실행 */
-const CACHE = 'moanote-v1.9.0';
+const CACHE = 'moanote-v2.0.0';
 const PRECACHE = [
   './',
   './index.html',
@@ -46,7 +46,9 @@ self.addEventListener('fetch', event => {
     event.respondWith((async () => {
       try {
         const response = await fetch(request);
-        if (response && response.ok) {
+        /* 앱 화면만 보관한다 (바로가기·공유받기 주소도 같은 화면) */
+        const path = url.pathname.replace(new URL('./', self.location).pathname, '');
+        if (response && response.ok && (path === '' || path === 'index.html')) {
           const cache = await caches.open(CACHE);
           cache.put('./index.html', response.clone());
         }

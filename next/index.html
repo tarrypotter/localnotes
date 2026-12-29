@@ -909,6 +909,7 @@ function snippetOf(n) {
   let lines = String(n.body || '').split('\n').slice(0, 60).map(code ? l => l : plainLine).filter(l => code ? l.trim() : l.replace(/[☐☑·]/g, '').trim());
   if (!(n.title || '').trim() && lines.length) lines.shift();
   if (kindOf(n) === 'check' && lines.some(l => !/^☑/.test(l))) lines = lines.filter(l => !/^☑/.test(l));
+  if (state.layout !== 'grid') lines = lines.map(l => l.replace(/^\s*·\s*/, ''));
   return lines.slice(0, 12).join(state.layout === 'grid' ? '\n' : code ? ' ' : ' · ').trim();
 }
 function fmtDate(ts) {
@@ -2706,7 +2707,7 @@ function registerSW() {
   bindShell();
   render();
   fromAddress();
-  registerSW();
+
 })();
 })();
 </script>

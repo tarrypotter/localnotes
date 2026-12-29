@@ -48,7 +48,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
   overflow:hidden;--screen:var(--bg);background:var(--screen)}
 @supports(height:100dvh){#app{height:100dvh}}
 #app.list-screen{--screen:var(--surface)}
-.appbar{flex:none;display:flex;align-items:center;gap:6px;min-height:54px;padding:calc(6px + env(safe-area-inset-top)) 8px 6px 14px;
+.appbar{flex:none;display:flex;align-items:center;gap:6px;min-height:54px;padding:calc(9px + env(safe-area-inset-top)) 8px 6px 14px;
   background:var(--screen);border-bottom:1px solid transparent;transition:border-color .2s;z-index:6}
 .appbar.scrolled{border-bottom-color:var(--line2)}
 .apptitle{flex:1;min-width:0}
@@ -235,7 +235,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
 .ed-tool .glyph.mono{font-family:var(--mono);font-weight:600}
 .ed-tool:active{background:var(--press)}
 .ed-tool:disabled{opacity:.3}
-.ed-tool.main{flex:none;margin-left:4px;padding:0 13px;color:var(--accent)}
+.ed-tool.go{flex:none;margin-left:4px;padding:0 13px;color:var(--accent)}
 .ed-foot-in.view .ed-tools{justify-content:space-around}
 
 /* 새 노트 시작 · 첨부 */
@@ -291,7 +291,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
 .ed-body.code,.codeview{font-family:var(--mono);font-size:calc(14.5px * var(--fs));line-height:1.62;tab-size:2}
 .ed-body.code{white-space:pre;overflow-x:auto}
 .ed-body.code.wrap{white-space:pre-wrap}
-.codeview{margin:0 0 12px;padding:14px;border-radius:12px;background:var(--bg);border:1px solid var(--line2);overflow-x:auto;white-space:pre}
+.codeview{scrollbar-width:thin;margin:0 0 12px;padding:14px;border-radius:12px;background:var(--bg);border:1px solid var(--line2);overflow-x:auto;white-space:pre}
 .codeview.wrap{white-space:pre-wrap;overflow-wrap:anywhere}
 .tk-k{color:var(--tk-k)}.tk-s{color:var(--tk-s)}.tk-c{color:var(--tk-c)}.tk-n{color:var(--tk-n)}
 body{--tk-k:#8a3ea8;--tk-s:#23735a;--tk-c:#6f727a;--tk-n:#a8561b}
@@ -1870,7 +1870,7 @@ function renderEditorFoot() {
     : k === 'check' ? ur + tool('photo', icon('photo'), '사진 넣기') + tool('file', icon('clip'), '파일 넣기') + tool('clean', icon('broom'), '완료한 항목 정리') + tool('share', icon('share'), '공유')
       : k === 'code' ? ur + tool('tab', glyph('⇥'), '들여쓰기') + ['{}', '()', '[]', '""', ';', '=', '<', '>', '/'].map(c => tool('ins:' + esc(c), glyph(esc(c), 'mono'), esc(c) + ' 넣기')).join('') + tool('wrap', icon('wrap'), '줄 바꿈') + tool('copy', icon('doc'), '코드 복사') + tool('photo', icon('photo'), '사진 넣기') + tool('file', icon('clip'), '파일 넣기')
         : ur + tool('check', icon('boxcheck'), '체크') + tool('fmt:bullet', icon('list'), '글머리') + tool('fmt:h2', glyph('H'), '제목') + tool('fmt:bold', glyph('B'), '굵게') + tool('photo', icon('photo'), '사진 넣기') + tool('file', icon('clip'), '파일 넣기') + tool('link', icon('link'), '다른 노트 연결') + tool('format', glyph('Aa'), '서식 더 보기')) + '</div>' +
-    (pv ? '<button class="ed-tool main" data-tool="edit">' + icon('pencil') + '편집</button>' : k === 'check' ? '' : '<button class="ed-tool main" data-tool="preview">' + icon('eye') + '보기</button>');
+    (pv ? '<button class="ed-tool go" data-tool="edit">' + icon('pencil') + '편집</button>' : k === 'check' ? '' : '<button class="ed-tool go" data-tool="preview">' + icon('eye') + '보기</button>');
   box.querySelectorAll('[data-tool]').forEach(b => {
     b.addEventListener('pointerdown', e => { if (!pv && !/^(photo|file|share|format|link|preview)$/.test(b.dataset.tool)) e.preventDefault(); });
     b.onclick = () => editorTool(b.dataset.tool);
